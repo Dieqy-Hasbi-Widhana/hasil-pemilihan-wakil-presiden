@@ -345,7 +345,7 @@ function startAutoStep(){
       stopAutoStep();return;
     }
     setStep((step+1)%4);
-  },5000);
+  },3000);
 }
 function setStep(s,now){
   s=Math.max(0,Math.min(3,s));if(s===step)return;
