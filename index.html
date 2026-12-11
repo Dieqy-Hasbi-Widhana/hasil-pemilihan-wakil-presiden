@@ -27,21 +27,28 @@ h1{margin:2px 0 0;font-size:clamp(15px,2.4vw,22px);font-weight:700;letter-spacin
 .cand.won{border-color:var(--c);box-shadow:0 0 34px -8px var(--c)}
 .who{display:flex;gap:12px;align-items:center}
 .ph{position:relative;width:76px;height:94px;border-radius:16px;overflow:hidden;background:#15151a;flex:none;box-shadow:0 0 0 2px var(--c),0 0 24px -6px var(--c)}
-.ph img{width:100%;height:100%;object-fit:cover;display:block}
-.ph .fb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:26px;color:var(--c);background:#111118}
-.num{position:absolute;left:5px;top:5px;width:22px;height:22px;border-radius:50%;background:var(--c);color:#000;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.ph .fb{position:absolute;inset:0;z-index:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:26px;color:var(--c);background:#111118}
+.ph img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;display:block}
+.num{position:absolute;z-index:2;left:5px;top:5px;width:22px;height:22px;border-radius:50%;background:var(--c);color:#000;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
 .nm strong{font-size:clamp(15px,2.2vw,19px);font-weight:700;letter-spacing:-.01em}
 .win{display:none;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--c);color:#000;border-radius:99px;padding:2px 9px;margin-top:5px;width:max-content}
 .cand.won .win{display:block}
 .cnt{display:flex;justify-content:space-between;align-items:flex-end;margin:12px 2px 6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
-.cnt span{font-size:32px;line-height:1;font-weight:800;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
+.sc{display:flex;align-items:flex-start}
+.cnt .n{font-size:32px;line-height:1;font-weight:800;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
+.cnt .pc{font-size:13px;line-height:1;font-weight:700;letter-spacing:0;margin:1px 0 0 6px;color:var(--c);font-variant-numeric:tabular-nums}
 .board{height:clamp(66px,12vh,104px);border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025)}
 canvas{position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
-#legend{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:8px 12px calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,#000 45%)}
+#total{position:fixed;z-index:6;opacity:0;transform:translateY(-50%);pointer-events:none;transition:opacity .8s .3s}
+#total.show{opacity:1}
+#total b{display:block;font-size:38px;line-height:1;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+#total small{display:block;margin-top:6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+#legend{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:8px 12px calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,#000 45%);transition:opacity .5s}
+#legend.hide{opacity:0;pointer-events:none}
 #legend span{display:inline-flex;align-items:center;font-size:11px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:3px 9px;background:var(--glass)}
 #legend i{width:8px;height:8px;border-radius:50%;margin-right:6px}
 #legend b{color:var(--ink);margin-left:5px;font-weight:600}
-@media(max-width:560px){.ph{width:54px;height:70px;border-radius:12px}.cand{padding:10px;border-radius:18px}.who{gap:8px}.cnt span{font-size:24px}#dots{display:none}}
+@media(max-width:560px){.ph{width:54px;height:70px;border-radius:12px}.cand{padding:10px;border-radius:18px}.who{gap:8px}.cnt .n{font-size:24px}.cnt .pc{font-size:11px}#dots{display:none}#total b{font-size:26px}#total small{font-size:9px}}
 </style>
 </head>
 <body>
@@ -53,21 +60,22 @@ canvas{position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:no
 <div id="cands">
   <div class="cand" id="cA">
     <div class="who">
-      <div class="ph"><img alt="Amran Sulaiman" referrerpolicy="no-referrer" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Amran_Sulaiman_%282025%29_%28cropped%29.png/250px-Amran_Sulaiman_%282025%29_%28cropped%29.png?utm_source=id.wikipedia.org&utm_campaign=parser&utm_content=thumbnail" onerror="this.remove()"><div class="fb">AS</div><div class="num">1</div></div>
+      <div class="ph"><div class="fb">AS</div><img alt="Amran Sulaiman" referrerpolicy="no-referrer" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Amran_Sulaiman_%282025%29_%28cropped%29.png/250px-Amran_Sulaiman_%282025%29_%28cropped%29.png?utm_source=id.wikipedia.org&utm_campaign=parser&utm_content=thumbnail" onerror="this.remove()"><div class="num">1</div></div>
       <div class="nm"><strong>Amran Sulaiman</strong><div class="win">Unggul</div></div>
     </div>
-    <div class="cnt">Suara<span id="nA">0</span></div><div class="board" id="bA"></div>
+    <div class="cnt">Suara<div class="sc"><span class="n" id="nA">0</span><span class="pc" id="pA">0,0%</span></div></div><div class="board" id="bA"></div>
   </div>
   <div class="cand" id="cB">
     <div class="who">
-      <div class="ph"><img alt="Sugiono" referrerpolicy="no-referrer" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Menteri_Luar_Negeri_Sugiono.jpg/250px-Menteri_Luar_Negeri_Sugiono.jpg?utm_source=id.wikipedia.org&utm_campaign=parser&utm_content=thumbnail" onerror="this.remove()"><div class="fb">S</div><div class="num">2</div></div>
+      <div class="ph"><div class="fb">S</div><img alt="Sugiono" referrerpolicy="no-referrer" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Menteri_Luar_Negeri_Sugiono.jpg/250px-Menteri_Luar_Negeri_Sugiono.jpg?utm_source=id.wikipedia.org&utm_campaign=parser&utm_content=thumbnail" onerror="this.remove()"><div class="num">2</div></div>
       <div class="nm"><strong>Sugiono</strong><div class="win">Unggul</div></div>
     </div>
-    <div class="cnt">Suara<span id="nB">0</span></div><div class="board" id="bB"></div>
+    <div class="cnt">Suara<div class="sc"><span class="n" id="nB">0</span><span class="pc" id="pB">0,0%</span></div></div><div class="board" id="bB"></div>
   </div>
 </div>
 
 <canvas id="cv"></canvas>
+<div id="total"><b id="totN">0</b><small>pemilik suara</small></div>
 <div id="legend"></div>
 
 <script>
@@ -85,20 +93,21 @@ const cv=$("cv"),ctx=cv.getContext("2d");
 const hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
 const INK=[240,240,245]; // warna netral titik
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-let W,H,step=0,lockUntil=0,nodes=[],groups=[],c=6,tally=null,la=1,curN=null;
+let W,H,step=0,lockUntil=0,nodes=[],groups=[],tally=null,la=1,curN=null;
 
 $("legend").innerHTML=PARTIES.map(p=>`<span><i style="background:${p[2]}"></i>${p[0]}<b>${p[1]}</b></span>`).join("");
 
 PARTIES.forEach((p,gi)=>{
   const g={name:p[0],n:p[1],col:hex(p[2]),idx:[]};groups.push(g);
   for(let i=0;i<p[1];i++){
-    const n={g:gi,side:"B",x:0,y:0,r:3,col:g.col.slice(),lv:1,sh:0,dt:0,t0:-1e9,dur:850};
+    const n={g:gi,side:"B",x:0,y:0,r:3,col:g.col.slice(),sh:0,dt:0,t0:-1e9,dur:850};
     g.idx.push(nodes.length);nodes.push(n);
   }
 });
-const order=nodes.map((_,i)=>i).sort(()=>Math.random()-.5);
+const TOTAL=nodes.length;
+$("totN").textContent=TOTAL;
+nodes.map((_,i)=>i).sort(()=>Math.random()-.5).slice(0,Math.min(AMRAN_VOTES,TOTAL)).forEach(i=>nodes[i].side="A");
 nodes.map((_,i)=>i).sort(()=>Math.random()-.5).forEach((id,r)=>{nodes[id].pi=r;});
-order.slice(0,Math.min(AMRAN_VOTES,nodes.length)).forEach(i=>nodes[i].side="A");
 
 function layout(){
   const dpr=window.devicePixelRatio||1;
@@ -106,8 +115,7 @@ function layout(){
   const top=$("cands").getBoundingClientRect().bottom+14;
   const bot=H-$("legend").offsetHeight-6, L=12, R=W-12;
   const cx=(L+R)/2, cy=(top+bot)/2;
-  c=Math.sqrt((R-L)*Math.max(bot-top,60)*.4/(Math.PI*nodes.length*1.5));
-  { // tata letak goresan (tally): satu persegi panjang, urut kursi terbanyak, DPD paling bawah
+  { // goresan tally: satu persegi panjang, urut kursi terbanyak, DPD paling bawah
     const lab=W<560?52:72, gp=5.4, lp=4.2, bg=1.1;
     const gcount=groups.map(g=>Math.ceil(g.n/5));
     const aw=R-L-lab, ah=bot-top-8;
@@ -122,9 +130,6 @@ function layout(){
     const totH=(best.lines*lp+(groups.length-1)*bg)*u;
     let y=cy-totH/2;
     tally={x:cx-totW/2-6,y:y-6,w:totW+12,h:totH+12,labels:[]};
-    // posisi lingkaran (langkah 1): titik tersebar acak dalam satu lingkaran
-    const Rr=Math.min(R-L,bot-top)/2-6, cc=Rr/Math.sqrt(nodes.length), dr=Math.max(1,cc*.75);
-    nodes.forEach(n=>{const q=n.pi+.5;n.cxp=cx+cc*Math.sqrt(q)*Math.cos(q*2.39996);n.cyp=cy+cc*Math.sqrt(q)*Math.sin(q*2.39996);n.dr=dr;});
     groups.forEach((g,gi)=>{
       tally.labels.push({t:g.name,x:x0-8,y:y+lp*u/2,col:g.col});
       g.idx.forEach((id,i)=>{
@@ -136,6 +141,13 @@ function layout(){
       });
       y+=Math.ceil(gcount[gi]/gpl)*lp*u+bg*u;
     });
+  }
+  { // lingkaran (langkah 1) + angka total di sisi kanannya
+    const labW=W<560?84:170;
+    const Rr=Math.max(20,Math.min((R-L-labW)/2,(bot-top)/2)-6), ccx=(L+R-labW)/2;
+    const cc=Rr/Math.sqrt(TOTAL), dr=Math.max(1,cc*.75);
+    nodes.forEach(n=>{const q=n.pi+.5;n.cxp=ccx+cc*Math.sqrt(q)*Math.cos(q*2.39996);n.cyp=cy+cc*Math.sqrt(q)*Math.sin(q*2.39996);n.dr=dr;});
+    const t=$("total");t.style.left=(ccx+Rr+16)+"px";t.style.top=cy+"px";
   }
   ["A","B"].forEach(s=>{
     const r=$("b"+s).getBoundingClientRect(),list=nodes.filter(n=>n.side===s),N=list.length||1;
@@ -150,15 +162,17 @@ function layout(){
 function target(n){
   const board=(step>=2&&n.side==="A")||(step>=3&&n.side==="B");
   n.onBoard=board;
-  const o=step>=1;n.tx=board?n.sx:o?n.cxp:n.bx;n.ty=board?n.sy:o?n.cyp:n.by;n.tr=board?n.sr:o?n.dr:c*.4;n.tdt=o?1:0;
-  n.tcol=step>=1?INK:groups[n.g].col;n.tlv=board?0:1;n.tsh=board?1:0;
+  const o=step>=1;
+  n.tx=board?n.sx:o?n.cxp:n.bx;n.ty=board?n.sy:o?n.cyp:n.by;n.tr=board?n.sr:o?n.dr:4;
+  n.tdt=o?1:0;n.tsh=board?1:0;n.tcol=o?INK:groups[n.g].col;
 }
 function apply(animate,now){
   nodes.forEach(n=>{
-    if(animate){n.fdt=n.dt;n.fsh=n.sh;n.fx=n.x;n.fy=n.y;n.fr=n.r;n.fcol=n.col.slice();n.flv=n.lv;}
+    if(animate){n.fdt=n.dt;n.fsh=n.sh;n.fx=n.x;n.fy=n.y;n.fr=n.r;n.fcol=n.col.slice();}
     target(n);
     if(animate){n.t0=now+Math.random()*500;}
-    else{n.x=n.tx;n.y=n.ty;n.r=n.tr;n.col=n.tcol.slice();n.lv=n.tlv;n.sh=n.tsh;n.fsh=n.sh;n.dt=n.tdt;n.fdt=n.dt;n.t0=-1e9;n.fx=n.x;n.fy=n.y;n.fr=n.r;n.fcol=n.col.slice();n.flv=n.lv;}
+    else{n.x=n.tx;n.y=n.ty;n.r=n.tr;n.col=n.tcol.slice();n.sh=n.tsh;n.dt=n.tdt;n.t0=-1e9;
+      n.fdt=n.dt;n.fsh=n.sh;n.fx=n.x;n.fy=n.y;n.fr=n.r;n.fcol=n.col.slice();}
   });
 }
 function setStep(s,now){
@@ -166,6 +180,8 @@ function setStep(s,now){
   step=s;apply(true,now||performance.now());
   $("hint").textContent=step<3?`Gulir ↓ (${step}/3)`:"Selesai · gulir ↑ untuk ulang (3/3)";
   document.querySelectorAll("#dots i").forEach((d,i)=>d.classList.toggle("on",i<step));
+  $("legend").classList.toggle("hide",step>=1);
+  $("total").classList.toggle("show",step>=1);
 }
 function go(d){const t=Date.now();if(t<lockUntil)return;const prev=step;setStep(step+d);if(step!==prev)lockUntil=t+1300;}
 
@@ -190,6 +206,7 @@ function person(){
   ctx.quadraticCurveTo(-.3,-.06,0,-.06);ctx.quadraticCurveTo(.3,-.06,.3,.15);
   ctx.lineTo(.3,.5);ctx.closePath();ctx.fill();
 }
+const pct=v=>(v/TOTAL*100).toFixed(1).replace(".",",")+"%";
 
 let lastA=-1,lastB=-1;
 function frame(now){
@@ -198,7 +215,7 @@ function frame(now){
   nodes.forEach(n=>{
     const p=Math.max(0,Math.min(1,(now-n.t0)/n.dur)),e=ease(p);
     n.x=n.fx+(n.tx-n.fx)*e;n.y=n.fy+(n.ty-n.fy)*e;n.r=n.fr+(n.tr-n.fr)*e;
-    n.lv=n.flv+(n.tlv-n.flv)*e;n.sh=n.fsh+(n.tsh-n.fsh)*e;n.dt=n.fdt+(n.tdt-n.fdt)*e;
+    n.sh=n.fsh+(n.tsh-n.fsh)*e;n.dt=n.fdt+(n.tdt-n.fdt)*e;
     n.col=[0,1,2].map(k=>n.fcol[k]+(n.tcol[k]-n.fcol[k])*e);
     if(n.onBoard&&p>=1){n.side==="A"?cA++:cB++;}
   });
@@ -218,9 +235,9 @@ function frame(now){
     if(n.sh>.01){ctx.globalAlpha=n.sh;person();}
     ctx.restore();
   });
-  if(cA!==lastA){$("nA").textContent=lastA=cA;}
-  if(cB!==lastB){$("nB").textContent=lastB=cB;}
-  const done=step===3&&cA+cB===nodes.length;
+  if(cA!==lastA){lastA=cA;$("nA").textContent=cA;$("pA").textContent=pct(cA);}
+  if(cB!==lastB){lastB=cB;$("nB").textContent=cB;$("pB").textContent=pct(cB);}
+  const done=step===3&&cA+cB===TOTAL;
   $("cA").classList.toggle("won",done&&cA>cB);
   $("cB").classList.toggle("won",done&&cB>cA);
   requestAnimationFrame(frame);
