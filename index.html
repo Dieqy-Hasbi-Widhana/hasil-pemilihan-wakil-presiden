@@ -315,18 +315,19 @@ function updateHint(){
 function stopAutoStep(){
   if(!autoPlay)return;
   autoPlay=false;
-  if(autoTimer){clearInterval(autoTimer);autoTimer=null;}
+  if(autoTimer){clearTimeout(autoTimer);autoTimer=null;}
   updateHint();
 }
-function startAutoStep(){
-  if(autoTimer)clearInterval(autoTimer);
-  autoTimer=setInterval(()=>{
+function scheduleAutoStep(){
+  if(autoTimer){clearTimeout(autoTimer);autoTimer=null;}
+  if(!autoPlay||step===2)return;
+  const delay=step===0?8000:3000;
+  autoTimer=setTimeout(()=>{
     if(!autoPlay||cmpSec.classList.contains("open")||window.scrollY>10){
       stopAutoStep();return;
     }
-    if(step===2)return;
-    setStep(step+1);
-  },3000);
+    if(step<2)setStep(step+1);
+  },delay);
 }
 function setStep(s,now){
   s=Math.max(0,Math.min(2,s));if(s===step)return;
@@ -338,6 +339,7 @@ function setStep(s,now){
   }
   apply(true,now||performance.now());
   updateHint();
+  scheduleAutoStep();
   document.querySelectorAll("#dots i").forEach((d,i)=>d.classList.toggle("on",i<step));
   $("legend").classList.toggle("hide",step>=1);
   $("total").classList.toggle("show",step===1);
@@ -452,7 +454,7 @@ function frame(now){
   }
   requestAnimationFrame(frame);
 }
-layout();apply(false);updateHint();startAutoStep();requestAnimationFrame(frame);
+layout();apply(false);updateHint();scheduleAutoStep();requestAnimationFrame(frame);
 
 const DATA = [
   { name:"Sugiono", color:"#c81e2e", pts:[
