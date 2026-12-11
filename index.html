@@ -179,7 +179,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events
 
   <canvas id="cv"></canvas>
   <div id="total"><b id="totN">0</b><small>pemilik suara</small></div>
-  <div id="result">Amran terpilih secara musyawarah mufakat (tanpa voting) dalam Sidang Paripurna Majelis Permusyawaratan Rakyat di Gedung DPR/MPR Jumat 11 Desember 2026. Sebanyak 715 dari 727 anggota MPR hadir dalam pemilihan wapres tersebut.</div>
+  <div id="result">Andi Amran Sulaiman terpilih sebagai wakil presiden pengganti Gibran Rakabuming Raka. Amran terpilih secara musyawarah mufakat (tanpa voting) dalam Sidang Paripurna Majelis Permusyawaratan Rakyat di Gedung DPR/MPR Jumat 11 Desember 2026. Sebanyak 715 suara dari 727 anggota MPR yang hadir dalam pemilihan wapres tersebut.</div>
   <div id="legend"></div>
 </section>
 
@@ -206,6 +206,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events
 
 <script>
 const AMRAN_VOTES = 366;
+const PRESENT = 715;
 const PARTIES = [
   ["PDIP",110,"#FF2D55"],["Golkar",102,"#FFD60A"],["Gerindra",86,"#C0392B"],
   ["NasDem",69,"#3B5BDB"],["PKB",68,"#30D158"],["PKS",53,"#FF9F0A"],
@@ -214,7 +215,7 @@ const PARTIES = [
 const $=id=>document.getElementById(id);
 const cv=$("cv"),ctx=cv.getContext("2d"),stage=$("stage"),cmpSec=$("compare-section");
 const hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
-const INK=[240,240,245];
+const INK=[240,240,245],BLACK=[0,0,0];
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 let W,H,step=0,lockUntil=0,pauseScrolls=0,nodes=[],groups=[],tally=null,la=1,curN=null,autoPlay=true,autoTimer=null,boardB=null,announced=false,annTimer=null;
 
@@ -230,6 +231,7 @@ PARTIES.forEach((p,gi)=>{
 const TOTAL=nodes.length;
 $("totN").textContent=TOTAL;
 nodes.map((_,i)=>i).sort(()=>Math.random()-.5).slice(0,Math.min(AMRAN_VOTES,TOTAL)).forEach(i=>nodes[i].side="A");
+nodes.map((_,i)=>i).sort(()=>Math.random()-.5).slice(0,Math.max(0,TOTAL-PRESENT)).forEach(i=>nodes[i].absent=true);
 nodes.map((_,i)=>i).sort(()=>Math.random()-.5).forEach((id,r)=>{nodes[id].pi=r;});
 
 function layout(){
@@ -293,7 +295,7 @@ function target(n){
   n.via=step>=2&&n.side==="B";
   const o=step>=1;
   n.tx=board?n.sx:o?n.cxp:n.bx;n.ty=board?n.sy:o?n.cyp:n.by;n.tr=board?n.sr:o?n.dr:4;
-  n.tdt=o?1:0;n.tsh=board?1:0;n.tcol=o?INK:groups[n.g].col;
+  n.tdt=o?1:0;n.tsh=board?1:0;n.tcol=board?(n.absent?BLACK:INK):o?INK:groups[n.g].col;
   n.dur=n.via?2600:850;
 }
 function apply(animate,now){
@@ -399,7 +401,7 @@ function person(){
   ctx.quadraticCurveTo(-.3,-.06,0,-.06);ctx.quadraticCurveTo(.3,-.06,.3,.15);
   ctx.lineTo(.3,.5);ctx.closePath();ctx.fill();
 }
-const pct=v=>(v/TOTAL*100).toFixed(1).replace(".",",")+"%";
+const pct=v=>(v/PRESENT*100).toFixed(1).replace(".",",")+"%";
 
 let lastA=-1,lastB=-1;
 function frame(now){
@@ -416,8 +418,8 @@ function frame(now){
     n.sh=n.fsh+(n.tsh-n.fsh)*e;n.dt=n.fdt+(n.tdt-n.fdt)*e;
     n.col=[0,1,2].map(k=>n.fcol[k]+(n.tcol[k]-n.fcol[k])*e);
     if(n.via&&p>=.5)reached=true;
-    if(n.onBoard&&p>=1)cA++;
-    else if(n.via&&p>0&&p<1&&boardB&&n.x>=boardB.x&&n.x<=boardB.x+boardB.w&&n.y>=boardB.y&&n.y<=boardB.y+boardB.h)cB++;
+    if(n.onBoard&&p>=1){if(!n.absent)cA++;}
+    else if(n.via&&p>0&&p<1&&boardB&&n.x>=boardB.x&&n.x<=boardB.x+boardB.w&&n.y>=boardB.y&&n.y<=boardB.y+boardB.h){if(!n.absent)cB++;}
   });
   la+=((step<1?1:0)-la)*.08;
   if(tally&&la>.01){
@@ -437,7 +439,7 @@ function frame(now){
   });
   if(cA!==lastA){lastA=cA;$("nA").textContent=cA;$("pA").textContent=pct(cA);}
   if(cB!==lastB){lastB=cB;$("nB").textContent=cB;$("pB").textContent=pct(cB);}
-  const done=step===2&&cA===TOTAL;
+  const done=step===2&&cA===PRESENT;
   $("cA").classList.toggle("won",done);
   $("cB").classList.remove("won");
   if(step===2&&reached&&!announced){
