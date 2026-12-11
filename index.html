@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pemilihan Wakil Presiden – Visualisasi Interaktif (Modern)</title>
-<meta name="claude:search" content="Visualisasi interaktif modern bertema gelap tentang simulasi pemilihan wakil presiden. 732 ikon kursi berwarna partai terhubung dalam klaster, berubah netral, lalu menjadi ikon orang di papan skor dua kandidat saat pengguna menggulir.">
+<title>Undian Wapres "Ban Serep" Prabowo Subianto</title>
 <style>
 :root{box-sizing:border-box;color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --bg:#000;--ink:#f4f4f7;--mute:#8b8b96;--glass:rgba(255,255,255,.045);--line:rgba(255,255,255,.13);--a:#ff5470;--b:#4cc2ff}
@@ -13,8 +12,9 @@ html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;height:100%;overflow:hidden;background:#000;color:var(--ink);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 #bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px 0;max-width:860px;margin:0 auto}
 .eyebrow{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:#3ddc84;box-shadow:0 0 10px #3ddc84}
-h1{margin:2px 0 0;font-size:clamp(17px,2.6vw,24px);font-weight:700;letter-spacing:-.02em;background:linear-gradient(90deg,#fff,#9a9aa8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow:before{content:"";width:8px;height:8px;border-radius:50%;background:#ff2d2d;box-shadow:0 0 10px #ff2d2d;animation:blink 1s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.15}}
+h1{margin:2px 0 0;font-size:clamp(15px,2.4vw,22px);font-weight:700;letter-spacing:-.02em;background:linear-gradient(90deg,#fff,#9a9aa8);-webkit-background-clip:text;background-clip:text;color:transparent}
 #ctl{display:flex;align-items:center;gap:10px}
 #dots{display:flex;gap:5px}
 #dots i{width:18px;height:4px;border-radius:4px;background:rgba(255,255,255,.18);transition:background .4s}
@@ -30,7 +30,6 @@ h1{margin:2px 0 0;font-size:clamp(17px,2.6vw,24px);font-weight:700;letter-spacin
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .ph .fb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:26px;color:var(--c);background:#111118}
 .num{position:absolute;left:5px;top:5px;width:22px;height:22px;border-radius:50%;background:var(--c);color:#000;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
-.nm small{display:block;color:var(--mute);font-size:11px;letter-spacing:.04em}
 .nm strong{font-size:clamp(15px,2.2vw,19px);font-weight:700;letter-spacing:-.01em}
 .win{display:none;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--c);color:#000;border-radius:99px;padding:2px 9px;margin-top:5px;width:max-content}
 .cand.won .win{display:block}
@@ -47,7 +46,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:no
 </head>
 <body>
 <div id="bar">
-  <div><div class="eyebrow">Simulasi · DPR &amp; DPD</div><h1>Pemilihan Wakil Presiden</h1></div>
+  <div><div class="eyebrow">live</div><h1>Undian Wapres "Ban Serep" Prabowo Subianto</h1></div>
   <div id="ctl"><div id="dots"><i></i><i></i><i></i></div><span id="hint" role="button" tabindex="0">Gulir ↓ (0/3)</span></div>
 </div>
 
@@ -55,14 +54,14 @@ canvas{position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:no
   <div class="cand" id="cA">
     <div class="who">
       <div class="ph"><img alt="Amran Sulaiman" referrerpolicy="no-referrer" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Amran_Sulaiman_%282025%29_%28cropped%29.png/250px-Amran_Sulaiman_%282025%29_%28cropped%29.png?utm_source=id.wikipedia.org&utm_campaign=parser&utm_content=thumbnail" onerror="this.remove()"><div class="fb">AS</div><div class="num">1</div></div>
-      <div class="nm"><small>Cawapres no. urut 1</small><strong>Amran Sulaiman</strong><div class="win">Unggul</div></div>
+      <div class="nm"><strong>Amran Sulaiman</strong><div class="win">Unggul</div></div>
     </div>
     <div class="cnt">Suara<span id="nA">0</span></div><div class="board" id="bA"></div>
   </div>
   <div class="cand" id="cB">
     <div class="who">
       <div class="ph"><img alt="Sugiono" referrerpolicy="no-referrer" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Menteri_Luar_Negeri_Sugiono.jpg/250px-Menteri_Luar_Negeri_Sugiono.jpg?utm_source=id.wikipedia.org&utm_campaign=parser&utm_content=thumbnail" onerror="this.remove()"><div class="fb">S</div><div class="num">2</div></div>
-      <div class="nm"><small>Cawapres no. urut 2</small><strong>Sugiono</strong><div class="win">Unggul</div></div>
+      <div class="nm"><strong>Sugiono</strong><div class="win">Unggul</div></div>
     </div>
     <div class="cnt">Suara<span id="nB">0</span></div><div class="board" id="bB"></div>
   </div>
@@ -84,49 +83,60 @@ const PARTIES = [ // [nama, kursi, warna]
 const $=id=>document.getElementById(id);
 const cv=$("cv"),ctx=cv.getContext("2d");
 const hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
-const INK=[240,240,245]; // warna netral (pengganti hitam agar terlihat di latar hitam)
+const INK=[240,240,245]; // warna netral titik
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-let W,H,step=0,lockUntil=0,nodes=[],links=[],groups=[],c=6;
+let W,H,step=0,lockUntil=0,nodes=[],groups=[],c=6,tally=null,la=1,curN=null;
 
 $("legend").innerHTML=PARTIES.map(p=>`<span><i style="background:${p[2]}"></i>${p[0]}<b>${p[1]}</b></span>`).join("");
 
 PARTIES.forEach((p,gi)=>{
   const g={name:p[0],n:p[1],col:hex(p[2]),idx:[]};groups.push(g);
   for(let i=0;i<p[1];i++){
-    const a=i*2.39996,u=Math.sqrt(i+.5);
-    const n={g:gi,ux:u*Math.cos(a),uy:u*Math.sin(a),side:"B",x:0,y:0,r:3,col:g.col.slice(),lv:1,sh:0,t0:-1e9,dur:850};
+    const n={g:gi,side:"B",x:0,y:0,r:3,col:g.col.slice(),lv:1,sh:0,dt:0,t0:-1e9,dur:850};
     g.idx.push(nodes.length);nodes.push(n);
   }
 });
 const order=nodes.map((_,i)=>i).sort(()=>Math.random()-.5);
+nodes.map((_,i)=>i).sort(()=>Math.random()-.5).forEach((id,r)=>{nodes[id].pi=r;});
 order.slice(0,Math.min(AMRAN_VOTES,nodes.length)).forEach(i=>nodes[i].side="A");
-// tautan hanya dalam satu partai/DPD
-const seen=new Set();
-groups.forEach(g=>{g.idx.forEach(i=>{
-  const a=nodes[i];
-  g.idx.filter(j=>j!==i).map(j=>[j,(nodes[j].ux-a.ux)**2+(nodes[j].uy-a.uy)**2]).sort((x,y)=>x[1]-y[1]).slice(0,2).forEach(([j])=>{
-    const k=i<j?i+"-"+j:j+"-"+i;if(!seen.has(k)){seen.add(k);links.push([i,j]);}
-  });
-});});
 
 function layout(){
   const dpr=window.devicePixelRatio||1;
   W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
   const top=$("cands").getBoundingClientRect().bottom+14;
   const bot=H-$("legend").offsetHeight-6, L=12, R=W-12;
-  const rw=R-L, rh=Math.max(bot-top,60), A=rw*rh;
-  c=Math.sqrt(A*.4/(Math.PI*nodes.length*1.5));
   const cx=(L+R)/2, cy=(top+bot)/2;
-  const cs=groups.map((g,k)=>({x:cx+Math.cos(k*2.4)*rw*.25,y:cy+Math.sin(k*2.4)*rh*.25,r:c*Math.sqrt(g.n)+c}));
-  for(let it=0;it<500;it++){
-    for(let i=0;i<cs.length;i++)for(let j=i+1;j<cs.length;j++){
-      const a=cs[i],b=cs[j];let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||.01,m=a.r+b.r+c*.6;
-      if(d<m){const f=(m-d)/2/d;a.x-=dx*f;a.y-=dy*f;b.x+=dx*f;b.y+=dy*f;}
+  c=Math.sqrt((R-L)*Math.max(bot-top,60)*.4/(Math.PI*nodes.length*1.5));
+  { // tata letak goresan (tally): satu persegi panjang, urut kursi terbanyak, DPD paling bawah
+    const lab=W<560?52:72, gp=5.4, lp=4.2, bg=1.1;
+    const gcount=groups.map(g=>Math.ceil(g.n/5));
+    const aw=R-L-lab, ah=bot-top-8;
+    let best=null;
+    for(let gpl=4;gpl<=40;gpl++){
+      const lines=gcount.reduce((s,k)=>s+Math.ceil(k/gpl),0);
+      const u=Math.min(aw/(gpl*gp),ah/(lines*lp+(groups.length-1)*bg),9);
+      if(!best||u>best.u)best={gpl,u,lines};
     }
-    cs.forEach(o=>{o.x+=(cx-o.x)*.01;o.y+=(cy-o.y)*.012;
-      o.x=Math.min(Math.max(o.x,L+o.r),R-o.r);o.y=Math.min(Math.max(o.y,top+o.r),bot-o.r);});
+    const u=best.u,gpl=best.gpl;
+    const totW=gpl*gp*u+lab, x0=cx-totW/2+lab;
+    const totH=(best.lines*lp+(groups.length-1)*bg)*u;
+    let y=cy-totH/2;
+    tally={x:cx-totW/2-6,y:y-6,w:totW+12,h:totH+12,labels:[]};
+    // posisi lingkaran (langkah 1): titik tersebar acak dalam satu lingkaran
+    const Rr=Math.min(R-L,bot-top)/2-6, cc=Rr/Math.sqrt(nodes.length), dr=Math.max(1,cc*.75);
+    nodes.forEach(n=>{const q=n.pi+.5;n.cxp=cx+cc*Math.sqrt(q)*Math.cos(q*2.39996);n.cyp=cy+cc*Math.sqrt(q)*Math.sin(q*2.39996);n.dr=dr;});
+    groups.forEach((g,gi)=>{
+      tally.labels.push({t:g.name,x:x0-8,y:y+lp*u/2,col:g.col});
+      g.idx.forEach((id,i)=>{
+        const n=nodes[id],grp=Math.floor(i/5),k=i%5,line=Math.floor(grp/gpl),col=grp%gpl;
+        const gx=x0+col*gp*u, gy=y+line*lp*u+lp*u/2, L2=3*u;
+        n.lw=Math.max(1,u*.38);
+        if(k<4){n.bx=gx+k*u+.2*u;n.by=gy;n.len=L2;n.ang=0;}
+        else{const dx=3.8*u;n.bx=gx+1.7*u;n.by=gy;n.len=Math.hypot(dx,L2);n.ang=Math.atan2(-dx,-L2);}
+      });
+      y+=Math.ceil(gcount[gi]/gpl)*lp*u+bg*u;
+    });
   }
-  nodes.forEach(n=>{n.bx=cs[n.g].x+n.ux*c;n.by=cs[n.g].y+n.uy*c;});
   ["A","B"].forEach(s=>{
     const r=$("b"+s).getBoundingClientRect(),list=nodes.filter(n=>n.side===s),N=list.length||1;
     const w=r.width-14,h=r.height-14,sp=Math.sqrt(w*h/N);
@@ -140,15 +150,15 @@ function layout(){
 function target(n){
   const board=(step>=2&&n.side==="A")||(step>=3&&n.side==="B");
   n.onBoard=board;
-  n.tx=board?n.sx:n.bx;n.ty=board?n.sy:n.by;n.tr=board?n.sr:c*.4;
+  const o=step>=1;n.tx=board?n.sx:o?n.cxp:n.bx;n.ty=board?n.sy:o?n.cyp:n.by;n.tr=board?n.sr:o?n.dr:c*.4;n.tdt=o?1:0;
   n.tcol=step>=1?INK:groups[n.g].col;n.tlv=board?0:1;n.tsh=board?1:0;
 }
 function apply(animate,now){
   nodes.forEach(n=>{
-    if(animate){n.fsh=n.sh;n.fx=n.x;n.fy=n.y;n.fr=n.r;n.fcol=n.col.slice();n.flv=n.lv;}
+    if(animate){n.fdt=n.dt;n.fsh=n.sh;n.fx=n.x;n.fy=n.y;n.fr=n.r;n.fcol=n.col.slice();n.flv=n.lv;}
     target(n);
     if(animate){n.t0=now+Math.random()*500;}
-    else{n.x=n.tx;n.y=n.ty;n.r=n.tr;n.col=n.tcol.slice();n.lv=n.tlv;n.sh=n.tsh;n.fsh=n.sh;n.t0=-1e9;n.fx=n.x;n.fy=n.y;n.fr=n.r;n.fcol=n.col.slice();n.flv=n.lv;}
+    else{n.x=n.tx;n.y=n.ty;n.r=n.tr;n.col=n.tcol.slice();n.lv=n.tlv;n.sh=n.tsh;n.fsh=n.sh;n.dt=n.tdt;n.fdt=n.dt;n.t0=-1e9;n.fx=n.x;n.fy=n.y;n.fr=n.r;n.fcol=n.col.slice();n.flv=n.lv;}
   });
 }
 function setStep(s,now){
@@ -167,13 +177,13 @@ addEventListener("keydown",e=>{if(["ArrowDown","PageDown"," "].includes(e.key)){
 $("hint").addEventListener("click",()=>go(step<3?1:-3));
 addEventListener("resize",()=>{layout();apply(false);});
 
-// ikon kursi & orang (kotak satuan, pusat di 0,0)
-function chair(){
-  ctx.fillRect(-.28,-.5,.56,.46);
-  ctx.fillRect(-.42,0,.84,.18);
-  ctx.fillRect(-.36,.18,.12,.32);
-  ctx.fillRect(.24,.18,.12,.32);
+// goresan tally (satu node = satu goresan; goresan ke-5 miring)
+function stroke(){
+  const n=curN,s=Math.max(2,n.r*2.4);
+  ctx.save();ctx.rotate(n.ang);ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=n.lw/s;ctx.lineCap="round";
+  ctx.beginPath();ctx.moveTo(0,-n.len/2/s);ctx.lineTo(0,n.len/2/s);ctx.stroke();ctx.restore();
 }
+// ikon orang (kotak satuan, pusat di 0,0)
 function person(){
   ctx.beginPath();ctx.arc(0,-.3,.18,0,6.2832);ctx.fill();
   ctx.beginPath();ctx.moveTo(-.3,.5);ctx.lineTo(-.3,.15);
@@ -188,21 +198,23 @@ function frame(now){
   nodes.forEach(n=>{
     const p=Math.max(0,Math.min(1,(now-n.t0)/n.dur)),e=ease(p);
     n.x=n.fx+(n.tx-n.fx)*e;n.y=n.fy+(n.ty-n.fy)*e;n.r=n.fr+(n.tr-n.fr)*e;
-    n.lv=n.flv+(n.tlv-n.flv)*e;n.sh=n.fsh+(n.tsh-n.fsh)*e;
+    n.lv=n.flv+(n.tlv-n.flv)*e;n.sh=n.fsh+(n.tsh-n.fsh)*e;n.dt=n.fdt+(n.tdt-n.fdt)*e;
     n.col=[0,1,2].map(k=>n.fcol[k]+(n.tcol[k]-n.fcol[k])*e);
     if(n.onBoard&&p>=1){n.side==="A"?cA++:cB++;}
   });
-  ctx.lineWidth=1;
-  links.forEach(([i,j])=>{
-    const a=nodes[i],b=nodes[j],lv=Math.min(a.lv,b.lv);if(lv<.02)return;
-    ctx.strokeStyle=`rgba(${a.col.map(Math.round).join(",")},${.32*lv})`;
-    ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
-  });
+  la+=((step<1?1:0)-la)*.08;
+  if(tally&&la>.01){
+    ctx.globalAlpha=la;ctx.lineWidth=1;ctx.strokeStyle="rgba(255,255,255,.12)";ctx.strokeRect(tally.x,tally.y,tally.w,tally.h);
+    ctx.font="600 11px system-ui,sans-serif";ctx.textAlign="right";ctx.textBaseline="middle";
+    tally.labels.forEach(l=>{ctx.fillStyle=`rgb(${l.col.join(",")})`;ctx.fillText(l.t,l.x,l.y);});
+    ctx.globalAlpha=1;
+  }
   nodes.forEach(n=>{
     const s=Math.max(2,n.r*2.4);
-    ctx.save();ctx.translate(n.x,n.y);ctx.scale(s,s);
+    curN=n;ctx.save();ctx.translate(n.x,n.y);ctx.scale(s,s);
     ctx.fillStyle=`rgb(${n.col.map(Math.round).join(",")})`;
-    if(n.sh<.99){ctx.globalAlpha=1-n.sh;chair();}
+    if(n.dt<.99&&n.sh<.99){ctx.globalAlpha=(1-n.dt)*(1-n.sh);stroke();}
+    if(n.dt>.01&&n.sh<.99){ctx.globalAlpha=n.dt*(1-n.sh);ctx.beginPath();ctx.arc(0,0,Math.max(.6,n.dr)/s,0,6.2832);ctx.fill();}
     if(n.sh>.01){ctx.globalAlpha=n.sh;person();}
     ctx.restore();
   });
