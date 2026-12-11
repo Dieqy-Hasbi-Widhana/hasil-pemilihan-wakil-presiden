@@ -13,6 +13,7 @@ html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior
 body{margin:0;min-height:100%;overflow-x:hidden;background:#000;color:var(--ink);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 #stage{position:relative;height:100vh;height:100dvh;overflow:hidden}
 #bar{position:relative;max-width:860px;margin:0 auto;padding:14px 18px 0;text-align:center}
+.brand-logo{display:block;height:20px;width:auto;margin:0 auto 7px;object-fit:contain}
 .rubrik-wrap{position:relative;display:inline-flex;align-items:center;justify-content:center}
 .rubrik{display:inline-block;background:#e12d2d;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 11px;line-height:1.2}
 .eyebrow{position:absolute;left:calc(100% + 9px);top:-5px;display:inline-flex;align-items:center;gap:6px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
@@ -53,7 +54,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events
 #legend span{display:inline-flex;align-items:center;font-size:11px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:3px 9px;background:var(--glass)}
 #legend i{width:8px;height:8px;border-radius:50%;margin-right:6px}
 #legend b{color:var(--ink);margin-left:5px;font-weight:600}
-@media(max-width:560px){#bar{padding:10px 12px 0}#ctl{right:12px;top:10px}#hint{font-size:11px;padding:4px 9px}.rubrik{font-size:10px;padding:3px 9px}.eyebrow{left:calc(100% + 6px);top:-4px;font-size:9px}.kicker{font-size:9.5px;margin:5px 0 2px}#bar h1{font-size:clamp(16px,4.8vw,20px)}#stage .ph{width:54px;height:70px;border-radius:12px}.cand{padding:10px;border-radius:18px}.who{gap:8px}.cnt .n{font-size:24px}.cnt .pc{font-size:11px}#dots{display:none}#total b{font-size:26px}#total small{font-size:9px}}
+@media(max-width:560px){#bar{padding:10px 12px 0}#ctl{right:12px;top:10px}#hint{font-size:11px;padding:4px 9px}.brand-logo{height:16px;margin-bottom:5px}.rubrik{font-size:10px;padding:3px 9px}.eyebrow{left:calc(100% + 6px);top:-4px;font-size:9px}.kicker{font-size:9.5px;margin:5px 0 2px}#bar h1{font-size:clamp(16px,4.8vw,20px)}#stage .ph{width:54px;height:70px;border-radius:12px}.cand{padding:10px;border-radius:18px}.who{gap:8px}.cnt .n{font-size:24px}.cnt .pc{font-size:11px}#dots{display:none}#total b{font-size:26px}#total small{font-size:9px}}
 
 /* ====== BAGIAN BAWAH: GRAFIK HARTA KEKAYAAN + PROFIL/PENDIDIKAN/KARIER ====== */
 #compare-section{display:none;background:#000;color:var(--ink);border-top:1px solid var(--line);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
@@ -62,9 +63,9 @@ canvas{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events
 
 /* Grafik Perkembangan Harta Kekayaan (pengganti header Sugiono vs Amran) */
 .w-card{width:100%;margin:0 auto 10px;padding:24px;border:1px solid var(--line);border-radius:22px;background:var(--glass);backdrop-filter:blur(10px)}
-.w-card h2{margin:0 0 6px;font-size:clamp(18px,2.8vw,24px);font-weight:700;letter-spacing:-.02em;background:linear-gradient(90deg,#fff,#9a9aa8);-webkit-background-clip:text;background-clip:text;color:transparent}
-.w-sub{margin:0 0 16px;color:var(--mute);font-size:13px}
-.w-legend{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.w-card h2{text-align:center;margin:0 0 6px;font-size:clamp(18px,2.8vw,24px);font-weight:700;letter-spacing:-.02em;background:linear-gradient(90deg,#fff,#9a9aa8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.w-sub{text-align:center;margin:0 0 16px;color:var(--mute);font-size:13px}
+.w-legend{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .w-legend span{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:4px 11px;background:var(--glass)}
 .w-legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
 .w-wrap{position:relative;width:100%;overflow:hidden}
@@ -87,10 +88,10 @@ canvas{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events
 /* Profil Singkat, Riwayat Pendidikan, Perjalanan Karier */
 .col-sug{--c:var(--b);--t:var(--bt)}.col-amr{--c:var(--a);--t:var(--at)}
 #cmp{position:relative}
-#cmp::before{content:"";position:absolute;left:50%;top:24px;bottom:0;width:2px;transform:translateX(-50%);border-radius:2px;background:linear-gradient(var(--b),var(--a));opacity:.4}
+#cmp::before{content:"";position:absolute;left:50%;top:24px;bottom:0;width:2px;transform:translateX(-50%);border-radius:2px;background:linear-gradient(var(--a),var(--b));opacity:.4}
 .row{display:grid;grid-template-columns:1fr 40px 1fr;padding-bottom:14px}
 .hd{text-align:center;margin:46px 0 22px;position:relative;z-index:1}
-.hd span{display:inline-block;color:#fff;font-weight:700;font-size:clamp(.82rem,2.6vw,1.02rem);letter-spacing:.08em;text-transform:uppercase;padding:8px 22px;border-radius:99px;border:1px solid var(--line);background:linear-gradient(90deg,var(--b),var(--a));box-shadow:0 0 0 8px #000,0 10px 26px -8px rgba(168,85,247,.45);animation:blink 1.6s ease-in-out infinite}
+.hd span{display:inline-block;color:#fff;font-weight:700;font-size:clamp(.82rem,2.6vw,1.02rem);letter-spacing:.08em;text-transform:uppercase;padding:8px 22px;border-radius:99px;border:1px solid var(--line);background:linear-gradient(90deg,var(--a),var(--b));box-shadow:0 0 0 8px #000,0 10px 26px -8px rgba(168,85,247,.45);animation:blink 1.6s ease-in-out infinite}
 .mid{position:relative}
 .mid::after{content:"";position:absolute;left:50%;top:18px;width:10px;height:10px;border-radius:50%;background:#000;border:2px solid rgba(255,255,255,.35);transform:translateX(-50%)}
 .L{text-align:right}.R{text-align:left}
@@ -137,6 +138,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events
 <body>
 <section id="stage">
   <div id="bar">
+    <img class="brand-logo" src="https://news.detik.com/x/detikx-master/assets/images/detikx_logo.png" alt="detikX" referrerpolicy="no-referrer" onerror="this.remove()">
     <div class="rubrik-wrap">
       <span class="rubrik">SPOTLIGHT</span>
       <span class="eyebrow">live</span>
@@ -525,18 +527,18 @@ $("w-legend").innerHTML =
 
 // ====== BAGIAN BAWAH 2: PROFIL SINGKAT, PENDIDIKAN, KARIER ======
 var D=[
+{k:"col-amr",n:"Andi Amran Sulaiman",i:"A",role:"Kepala Badan Pangan Nasional",
+ img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Amran_Sulaiman_%282025%29_%28cropped%29.png/250px-Amran_Sulaiman_%282025%29_%28cropped%29.png",
+ tmp:"Bone, Sulawesi Selatan",tl:[1968,4,27],tx:"27 April 1968",
+ pr:["Akademisi, pengusaha, dan ahli pertanian yang menjabat sebagai Menteri Pertanian Republik Indonesia."],
+ ed:[["SD Inpres 10/73 Mappesangka, Bone","SD"],["SMP Negeri 1 Ponre, Bone","SMP"],["SMA Negeri 5 Bone","SMA"],["S1 Pertanian, Universitas Hasanuddin","S1"],["S2 Pertanian, Universitas Hasanuddin","S2"],["S3 Ilmu Pertanian, Universitas Hasanuddin","S3"]],
+ ca:[["Field Operations, PT Perkebunan Nusantara XIV","1994-1995"],["Koordinator Umum Proyek Gula Tinanggea","1997-1998"],["Pendiri Tiran Group","1998-sekarang"],["Dosen Luar Biasa, Fakultas Pertanian Universitas Hasanuddin","2013-2024"],["Menteri Pertanian RI","2014-2019"],["Menteri Pertanian RI","2023-2024"],["Menteri Pertanian RI","2024-2029"],["Kepala Badan Pangan Nasional","2025-sekarang"]]},
 {k:"col-sug",n:"Sugiono",i:"S",role:"Menko Pembangunan Manusia dan Kebudayaan",
  img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Menteri_Luar_Negeri_Sugiono.jpg/250px-Menteri_Luar_Negeri_Sugiono.jpg",
  tmp:"Takengon, Aceh",tl:[1979,2,11],tx:"11 Februari 1979",
  pr:["Politikus Partai Gerindra yang memiliki latar belakang militer dan pernah menjabat sebagai Menteri Luar Negeri. Kini menjabat Menteri Koordinator Bidang Pembangunan Manusia dan Kebudayaan."],
  ed:[["SDN 1 Takengon","SD"],["SMPN 3 Banda Aceh","SMP"],["SMA Taruna Nusantara, Magelang","SMA"]],
- ca:[["Perwira TNI AD, Kopassus","2002-2004"],["Wakil Ketua Umum Gerindra","2014-2025"],["Anggota DPR RI","2019-2024"],["Wakil Ketua Komisi I DPR RI","2019-2024"],["Ketua Fraksi Gerindra MPR RI","2021-2024"],["Menteri Luar Negeri RI","2024-2026"],["Sekretaris Jenderal Gerindra","2025-sekarang"],["Menteri Koordinator Bidang Pembangunan Manusia dan Kebudayaan","2026-sekarang"]]},
-{k:"col-amr",n:"Andi Amran Sulaiman",i:"A",role:"Kepala Badan Pangan Nasional",
- img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Amran_Sulaiman_%282025%29_%28cropped%29.png/250px-Amran_Sulaiman_%282025%29_%28cropped%29.png",
- tmp:"Bone, Sulawesi Selatan",tl:[1968,4,27],tx:"27 April 1968",
- pr:["Akademisi, pengusaha, dan ahli pertanian yang menjabat sebagai Menteri Pertanian Republik Indonesia."],
- ed:[["SMA Negeri 5 Bone","SMA"],["S1 Pertanian, Universitas Hasanuddin","S1"],["S2 Pertanian, Universitas Hasanuddin","S2"],["S3 Ilmu Pertanian, Universitas Hasanuddin","S3"]],
- ca:[["Field Operations, PT Perkebunan Nusantara XIV","1994-1995"],["Koordinator Umum Proyek Gula Tinanggea","1997-1998"],["Pendiri Tiran Group","1998-sekarang"],["Dosen Luar Biasa, Fakultas Pertanian Universitas Hasanuddin","2013-2024"],["Menteri Pertanian RI","2014-2019"],["Menteri Pertanian RI","2023-2024"],["Menteri Pertanian RI","2024-2029"],["Kepala Badan Pangan Nasional","2025-sekarang"]]}];
+ ca:[["Perwira TNI AD, Kopassus","2002-2004"],["Wakil Ketua Umum Gerindra","2014-2025"],["Anggota DPR RI","2019-2024"],["Wakil Ketua Komisi I DPR RI","2019-2024"],["Ketua Fraksi Gerindra MPR RI","2021-2024"],["Menteri Luar Negeri RI","2024-2026"],["Sekretaris Jenderal Gerindra","2025-sekarang"],["Menteri Koordinator Bidang Pembangunan Manusia dan Kebudayaan","2026-sekarang"]]}];
 var T=new Date(),Y0=1994,SP=36;
 function age(t){var a=T.getFullYear()-t[0];if(T.getMonth()+1<t[1]||(T.getMonth()+1==t[1]&&T.getDate()<t[2]))a--;return a}
 function rng(s){var m=s.split("-");return[+m[0],m[1]=="sekarang"?2026.94:+m[1]+1,m[1]=="sekarang"]}
@@ -546,7 +548,7 @@ function prof(p){return '<div class="card"><div class="big" data-to="'+age(p.tl)
 function edu(p,i){var e=p.ed[i];return e?'<div class="edu"><span class="lvl">'+e[1]+'</span><span>'+e[0]+'</span></div>':''}
 function car(p,i){var e=p.ca[i];if(!e)return"";var r=rng(e[1]);return '<div class="item'+(r[2]?" now":"")+'" tabindex="0" style="--l:'+((r[0]-Y0)/SP*100).toFixed(2)+'%;--w:'+((r[1]-r[0])/SP*100).toFixed(2)+'%"><time>'+e[1].replace("-"," – ")+'</time><h3>'+e[0]+'</h3><div class="track"><div class="fill"></div></div></div>'}
 var h=hd("Profil Singkat")+row(prof(D[0]),prof(D[1]),0);
-h+=hd("Riwayat Pendidikan");for(var i=0;i<4;i++)h+=row(edu(D[0],i),edu(D[1],i),i);
+h+=hd("Riwayat Pendidikan");for(var i=0;i<Math.max(D[0].ed.length,D[1].ed.length);i++)h+=row(edu(D[0],i),edu(D[1],i),i);
 h+=hd("Perjalanan Karier");for(i=0;i<8;i++)h+=row(car(D[0],i),car(D[1],i),i);
 document.getElementById("cmp").innerHTML=h;
 function up(el){var to=+el.dataset.to,s=performance.now(),tx=el.firstChild;(function f(n){var k=Math.min(1,(n-s)/1100);tx.nodeValue=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(s)}
