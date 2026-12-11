@@ -31,7 +31,7 @@ body{margin:0;min-height:100%;overflow-x:hidden;background:#000;color:var(--ink)
 .ticker{display:flex;align-items:center;gap:10px;height:34px;padding:0 12px;border:1px solid var(--line);border-radius:99px;background:var(--glass);backdrop-filter:blur(10px);overflow:hidden}
 .ticker-tag{flex:none;background:#c81e2e;color:#fff;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:99px;white-space:nowrap}
 .ticker-track{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
-.ticker-move{display:inline-flex;align-items:center;gap:28px;white-space:nowrap;animation:tickerScroll 38s linear infinite}
+.ticker-move{display:inline-flex;align-items:center;gap:28px;white-space:nowrap;animation:tickerScroll 58s linear infinite}
 .ticker:hover .ticker-move{animation-play-state:paused}
 @keyframes tickerScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 .tk-item{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--ink);text-decoration:none}
@@ -135,6 +135,20 @@ canvas{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events
 @keyframes p{0%{box-shadow:0 0 0 0 var(--c)}100%{box-shadow:0 0 0 8px transparent}}
 .note{color:var(--mute);font-size:.76rem;margin-top:36px;text-align:center}
 
+.sp-sec{margin-top:48px;padding-top:38px;border-top:1px solid var(--line)}
+.sp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.sp-card{display:flex;flex-direction:column;text-align:center}
+.sp-thumb{width:100%;aspect-ratio:16/10;overflow:hidden;background:#141418;margin-bottom:14px}
+.sp-thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .35s ease}
+.sp-card:hover .sp-thumb img{transform:scale(1.03)}
+.sp-kicker{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#a1a1aa;margin-bottom:4px}
+.sp-date{font-size:12px;color:var(--mute);margin-bottom:14px}
+.sp-line{width:100%;height:1px;background:rgba(255,255,255,.35);margin:0 auto 16px}
+.sp-title{margin:0 0 12px;font-size:clamp(16px,2vw,18px);font-weight:800;line-height:1.3;color:#fff}
+.sp-desc{margin:0 0 18px;font-size:13px;line-height:1.55;color:rgba(244,244,247,.72);flex:1}
+.sp-more{display:inline-block;font-size:13px;font-weight:700;color:#fff;text-decoration:none}
+.sp-more:hover{text-decoration:underline}
+@media(max-width:720px){.sp-grid{grid-template-columns:1fr;gap:30px}}
 @media(max-width:600px){
   .w-card{padding:14px;border-radius:18px}
   .w-sub{font-size:12px;margin-bottom:10px}
@@ -208,6 +222,10 @@ canvas{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events
 
     <div id="cmp"></div>
     <p class="note">Garis putus-putus pada batang menandai hari ini; batang memakai skala 1994–2030 yang sama untuk kedua tokoh. Sumber data: MPR RI. Foto: Wikimedia Commons.<br>Data Visual Interaktif: Dieqy Hasbi Widhana</p>
+
+    <div class="sp-sec" aria-label="Berita Spotlight detikX">
+      <div class="sp-grid" id="spGrid"></div>
+    </div>
   </div>
 </section>
 
@@ -579,7 +597,7 @@ function up(el){var to=+el.dataset.to,s=performance.now(),tx=el.firstChild;(func
 var els=document.querySelectorAll(".rv");
 if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");e.target.querySelectorAll("[data-to]").forEach(up);io.unobserve(e.target)}})},{threshold:.12});els.forEach(function(e){io.observe(e)})}else els.forEach(function(e){e.classList.add("in")});
 
-// ====== RUNNING TEXT BERITA DETIKCOM (MAKS 4 BERITA TERBARU) ======
+// ====== RUNNING TEXT BERITA DETIKCOM (MAKS 7 BERITA TERBARU) ======
 const NEWS_TAG_URL = "https://www.detik.com/tag/pemilihan-cawapres/";
 const FALLBACK_NEWS = [
   {
@@ -609,6 +627,27 @@ const FALLBACK_NEWS = [
     ts: Date.parse("2026-12-02T19:15:00+07:00"),
     source: "detiknews",
     url: NEWS_TAG_URL
+  },
+  {
+    title: "Jadi Cawapres Nomor Urut 1, Amran Ucap Terima Kasih ke MPR",
+    time: "Rabu, 02 Des 2026 17:45 WIB",
+    ts: Date.parse("2026-12-02T17:45:00+07:00"),
+    source: "detiknews",
+    url: NEWS_TAG_URL
+  },
+  {
+    title: "Sugiono Ikuti MPR soal Mekanisme Pemilihan Cawapres",
+    time: "Rabu, 02 Des 2026 17:35 WIB",
+    ts: Date.parse("2026-12-02T17:35:00+07:00"),
+    source: "detiknews",
+    url: NEWS_TAG_URL
+  },
+  {
+    title: "Panitia Ad Hoc Sepakati Amran dan Sugiono Tak Paparkan Visi Misi",
+    time: "Rabu, 02 Des 2026 15:47 WIB",
+    ts: Date.parse("2026-12-02T15:47:00+07:00"),
+    source: "detiknews",
+    url: NEWS_TAG_URL
   }
 ];
 
@@ -624,8 +663,8 @@ function escHtml(s){
 }
 
 function renderTicker(items){
-  const top4 = items.slice().sort((a,b)=>b.ts-a.ts).slice(0,4);
-  const seg = top4.map(n =>
+  const top7 = items.slice().sort((a,b)=>b.ts-a.ts).slice(0,7);
+  const seg = top7.map(n =>
     `<a class="tk-item" href="${escHtml(n.url||NEWS_TAG_URL)}" target="_blank" rel="noopener noreferrer">` +
       `<span class="tk-title">${escHtml(n.title)}</span>` +
       `<span class="tk-meta">${escHtml(n.time)}</span>` +
@@ -675,6 +714,50 @@ async function refreshDetikNews(){
 renderTicker(FALLBACK_NEWS);
 refreshDetikNews();
 setInterval(refreshDetikNews, 60000);
+
+// ====== DISPLAY BERITA SPOTLIGHT DETIKX (3 KOLOM) ======
+const SPOTLIGHT_URL = "https://news.detik.com/x/spotlight";
+const FALLBACK_SPOTLIGHT = [
+  {
+    title: "Satu Hati di Meja Makan Sugiono",
+    date: "Rabu, 09 Des 2026",
+    desc: "Pertemuan santai tujuh sekjen di rumah Sugiono menyiratkan dukungan koalisi kepada calon wapres pilihan Prabowo.",
+    img: "https://awsimages.detik.net.id/community/media/visual/2026/12/09/ilustrasi-sugiono-1796816400120_43.jpeg?w=350&q=90",
+    url: SPOTLIGHT_URL
+  },
+  {
+    title: "Mundur Saat Danantara Seumur Jagung",
+    date: "Senin, 07 Des 2026",
+    desc: "Mundurnya Pandu dari Danantara dituding terkait dugaan keterlibatannya dalam kasus manipulasi saham DSSA. Prabowo disebut telah menerima laporan tersebut.",
+    img: "https://awsimages.detik.net.id/community/media/visual/2026/10/29/pandu-sjahrir-buka-suara-soal-kepemilikan-saham-di-supra-sekuritas-1793268700351_169.jpeg?w=600&q=90",
+    url: "https://news.detik.com/x/detail/spotlight/20261207/Mundur-Saat-Danantara-Seumur-Jagung/"
+  },
+  {
+    title: "Menyusuri Kasus Makar Geng Listyo",
+    date: "Jumat, 04 Des 2026",
+    desc: "Sejumlah anak buah Listyo Sigit Prabowo diduga membangun jaringan posko untuk menghimpun informasi di berbagai daerah. Listyo kekeh membantah turut terlibat.",
+    img: "https://awsimages.detik.net.id/community/media/visual/2026/10/19/ksp-jenderal-listyo-sigit-prabowo-eva-safitridetikcom-1792400674204_169.jpeg?w=600&q=90",
+    url: "https://news.detik.com/x/detail/spotlight/20261204/Menyusuri-Kasus-Makar-Geng-Listyo/"
+  }
+];
+
+function renderSpotlight(items){
+  const grid = $("spGrid");
+  if(!grid) return;
+  grid.innerHTML = items.slice(0,3).map(it =>
+    `<article class="sp-card">` +
+      `<div class="sp-thumb"><img src="${escHtml(it.img)}" alt="${escHtml(it.title)}" referrerpolicy="no-referrer" loading="lazy"></div>` +
+      `<div class="sp-kicker">SPOTLIGHT</div>` +
+      `<div class="sp-date">${escHtml(it.date)}</div>` +
+      `<div class="sp-line"></div>` +
+      `<h3 class="sp-title">${escHtml(it.title)}</h3>` +
+      `<p class="sp-desc">${escHtml(it.desc)}</p>` +
+      `<a class="sp-more" href="${escHtml(it.url)}" target="_blank" rel="noopener noreferrer">Selengkapnya...</a>` +
+    `</article>`
+  ).join("");
+}
+
+renderSpotlight(FALLBACK_SPOTLIGHT);
 </script>
 </body>
 </html>
