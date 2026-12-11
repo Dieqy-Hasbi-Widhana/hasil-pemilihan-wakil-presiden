@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Undian Wapres "Ban Serep" Prabowo Subianto</title>
+<meta name="claude:search" content="Halaman bertajuk Undian Wapres &quot;Ban Serep&quot; Prabowo Subianto dengan penanda live berkedip. 732 goresan tally berwarna partai tersusun dalam satu persegi panjang, diurutkan dari kursi terbanyak dengan DPD di bawah. Saat digulir, semuanya menjadi titik putih dalam satu lingkaran dengan total pemilik suara di sampingnya, lalu separuhnya berpindah menjadi ikon orang di papan skor Amran dan sisanya ke papan skor Sugiono, lengkap dengan persentase.">
 <style>
 :root{box-sizing:border-box;color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---bg:#000;--ink:#f4f4f7;--mute:#8b8b96;--glass:rgba(255,255,255,.045);--line:rgba(255,255,255,.13);--a:#ff5470;--b:#4cc2ff}
+--bg:#000;--ink:#f4f4f7;--mute:#8b8b96;--glass:rgba(255,255,255,.045);--line:rgba(255,255,255,.13);--a:#a855f7;--b:#c81e2e}
 html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;height:100%;overflow:hidden;background:#000;color:var(--ink);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
@@ -181,7 +182,7 @@ function setStep(s,now){
   $("hint").textContent=step<3?`Gulir ↓ (${step}/3)`:"Selesai · gulir ↑ untuk ulang (3/3)";
   document.querySelectorAll("#dots i").forEach((d,i)=>d.classList.toggle("on",i<step));
   $("legend").classList.toggle("hide",step>=1);
-  $("total").classList.toggle("show",step>=1);
+  $("total").classList.toggle("show",step===1);
 }
 function go(d){const t=Date.now();if(t<lockUntil)return;const prev=step;setStep(step+d);if(step!==prev)lockUntil=t+1300;}
 
