@@ -32,10 +32,12 @@ body{margin:0;min-height:100%;overflow-x:hidden;background:#000;color:var(--ink)
 .cand#cA{--c:var(--a)}.cand#cB{--c:var(--b)}
 .cand.won{border-color:var(--c);box-shadow:0 0 34px -8px var(--c)}
 .who{display:flex;gap:12px;align-items:center}
-#stage .ph{position:relative;width:76px;height:94px;border-radius:16px;overflow:hidden;background:#15151a;flex:none;box-shadow:0 0 0 2px var(--c),0 0 24px -6px var(--c)}
-#stage .ph .fb{position:absolute;inset:0;z-index:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:26px;color:var(--c);background:#111118}
-#stage .ph img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;display:block}
-.num{position:absolute;z-index:2;left:5px;top:5px;width:22px;height:22px;border-radius:50%;background:var(--c);color:#000;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+#stage .ph{position:relative;width:104px;height:126px;padding:2.5px;border-radius:20px;overflow:hidden;background:rgba(255,255,255,.12);flex:none;box-shadow:0 0 28px -4px var(--c)}
+#stage .ph::before{content:"";position:absolute;inset:-60%;z-index:0;background:conic-gradient(from 0deg,transparent 0deg,transparent 200deg,var(--c) 275deg,#fff 320deg,var(--c) 350deg,transparent 360deg);animation:frameSpin 3.4s linear infinite}
+@keyframes frameSpin{to{transform:rotate(360deg)}}
+#stage .ph .fb{position:absolute;inset:2.5px;z-index:1;border-radius:17.5px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:30px;color:var(--c);background:#111118}
+#stage .ph img{position:relative;z-index:2;width:100%;height:100%;border-radius:17.5px;object-fit:cover;object-position:top;display:block}
+.num{position:absolute;z-index:3;left:7px;top:7px;width:22px;height:22px;border-radius:50%;background:var(--c);color:#000;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
 .nm strong{font-size:clamp(15px,2.2vw,19px);font-weight:700;letter-spacing:-.01em}
 .win{display:none;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--c);color:#000;border-radius:99px;padding:2px 9px;margin-top:5px;width:max-content}
 .cand.won .win{display:block}
@@ -54,7 +56,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events
 #legend span{display:inline-flex;align-items:center;font-size:11px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:3px 9px;background:var(--glass)}
 #legend i{width:8px;height:8px;border-radius:50%;margin-right:6px}
 #legend b{color:var(--ink);margin-left:5px;font-weight:600}
-@media(max-width:560px){#bar{padding:10px 12px 0}#ctl{right:12px;top:10px}#hint{font-size:11px;padding:4px 9px}.brand-logo{height:16px;margin-bottom:5px}.rubrik{font-size:10px;padding:3px 9px}.eyebrow{left:calc(100% + 6px);top:-4px;font-size:9px}.kicker{font-size:9.5px;margin:5px 0 2px}#bar h1{font-size:clamp(16px,4.8vw,20px)}#stage .ph{width:54px;height:70px;border-radius:12px}.cand{padding:10px;border-radius:18px}.who{gap:8px}.cnt .n{font-size:24px}.cnt .pc{font-size:11px}#dots{display:none}#total b{font-size:26px}#total small{font-size:9px}}
+@media(max-width:560px){#bar{padding:10px 12px 0}#ctl{right:12px;top:10px}#hint{font-size:11px;padding:4px 9px}.brand-logo{height:16px;margin-bottom:5px}.rubrik{font-size:10px;padding:3px 9px}.eyebrow{left:calc(100% + 6px);top:-4px;font-size:9px}.kicker{font-size:9.5px;margin:5px 0 2px}#bar h1{font-size:clamp(16px,4.8vw,20px)}#stage .ph{width:74px;height:92px;padding:2px;border-radius:15px}#stage .ph .fb{inset:2px;border-radius:13px;font-size:22px}#stage .ph img{border-radius:13px}.cand{padding:10px;border-radius:18px}.who{gap:8px}.cnt .n{font-size:24px}.cnt .pc{font-size:11px}#dots{display:none}#total b{font-size:26px}#total small{font-size:9px}}
 
 /* ====== BAGIAN BAWAH: GRAFIK HARTA KEKAYAAN + PROFIL/PENDIDIKAN/KARIER ====== */
 #compare-section{display:none;background:#000;color:var(--ink);border-top:1px solid var(--line);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
@@ -132,7 +134,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events
   .pop .val{font-size:11px}
 }
 @media(max-width:560px){.wrap{padding:28px 10px 54px}.row{grid-template-columns:1fr 24px 1fr}.card{padding:12px}.card p{font-size:.8rem}.item{padding:9px}.item h3{font-size:.76rem}.edu{padding:8px;font-size:.76rem;gap:8px}.lvl{width:34px;height:34px;border-radius:10px;font-size:.62rem}.hd span{padding:7px 16px}}
-@media(prefers-reduced-motion:reduce){.rv{transition:none;opacity:1;transform:none}.fill{transition:none;width:var(--w)}.now .fill::before,.hd span,.eyebrow:before{animation:none}}
+@media(prefers-reduced-motion:reduce){.rv{transition:none;opacity:1;transform:none}.fill{transition:none;width:var(--w)}.now .fill::before,.hd span,.eyebrow:before,#stage .ph::before{animation:none}}
 </style>
 </head>
 <body>
@@ -537,7 +539,7 @@ var D=[
  img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Menteri_Luar_Negeri_Sugiono.jpg/250px-Menteri_Luar_Negeri_Sugiono.jpg",
  tmp:"Takengon, Aceh",tl:[1979,2,11],tx:"11 Februari 1979",
  pr:["Politikus Partai Gerindra yang memiliki latar belakang militer dan pernah menjabat sebagai Menteri Luar Negeri. Kini menjabat Menteri Koordinator Bidang Pembangunan Manusia dan Kebudayaan."],
- ed:[["SDN 1 Takengon","SD"],["SMPN 3 Banda Aceh","SMP"],["SMA Taruna Nusantara, Magelang","SMA"]],
+ ed:[["SDN 1 Takengon","SD"],["SMPN 3 Banda Aceh","SMP"],["SMA Taruna Nusantara, Magelang","SMA"],["S1 Ilmu Komputer, Norwich University, AS","S1"]],
  ca:[["Perwira TNI AD, Kopassus","2002-2004"],["Wakil Ketua Umum Gerindra","2014-2025"],["Anggota DPR RI","2019-2024"],["Wakil Ketua Komisi I DPR RI","2019-2024"],["Ketua Fraksi Gerindra MPR RI","2021-2024"],["Menteri Luar Negeri RI","2024-2026"],["Sekretaris Jenderal Gerindra","2025-sekarang"],["Menteri Koordinator Bidang Pembangunan Manusia dan Kebudayaan","2026-sekarang"]]}];
 var T=new Date(),Y0=1994,SP=36;
 function age(t){var a=T.getFullYear()-t[0];if(T.getMonth()+1<t[1]||(T.getMonth()+1==t[1]&&T.getDate()<t[2]))a--;return a}
