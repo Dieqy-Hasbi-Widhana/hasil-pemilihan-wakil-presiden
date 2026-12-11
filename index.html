@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Rekapitulasi Hasil Pemilihan Wakil Presiden</title>
-<meta name="claude:search" content="Halaman bertajuk Undian Wapres &quot;Ban Serep&quot; Prabowo Subianto dengan penanda live berkedip. 732 goresan tally berwarna partai tersusun dalam satu persegi panjang, diurutkan dari kursi terbanyak dengan DPD di bawah. Saat digulir, semuanya menjadi titik putih dalam satu lingkaran dengan total pemilik suara di sampingnya, lalu separuhnya berpindah menjadi ikon orang di papan skor Amran dan sisanya ke papan skor Sugiono, lengkap dengan persentase.">
+<title>Amran Sulaiman Wakil Presiden Terpilih Pengganti Gibran</title>
+<meta name="claude:search" content="Halaman data visual interaktif bertajuk Amran Sulaiman Wakil Presiden Terpilih Pengganti Gibran dengan penanda live berkedip. 732 goresan tally berwarna partai tersusun dalam satu persegi panjang, lalu menjadi titik putih dalam satu lingkaran, kemudian seluruhnya berpindah menjadi ikon orang di papan skor Amran, sementara separuhnya hanya melintas di papan skor Sugiono. Di akhir muncul teks pengumuman hasil pemilihan.">
 <style>
 :root{box-sizing:border-box;color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --bg:#000;--ink:#f4f4f7;--mute:#8b8b96;--glass:rgba(255,255,255,.045);--line:rgba(255,255,255,.13);--a:#a855f7;--b:#c81e2e;--at:rgba(168,85,247,.14);--bt:rgba(200,30,46,.14)}
@@ -64,6 +64,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events
 #total.show{opacity:1}
 #total b{display:block;font-size:38px;line-height:1;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 #total small{display:block;margin-top:6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+#result{position:absolute;z-index:6;left:50%;width:min(600px,90%);transform:translate(-50%,-50%);text-align:center;font-size:clamp(13px,1.9vw,16px);line-height:1.6;color:rgba(244,244,247,.88);opacity:0;pointer-events:none;transition:opacity 1s .2s}
+#result.show{opacity:1}
 #legend{position:absolute;left:0;right:0;bottom:0;z-index:6;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:8px 12px calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,#000 45%);transition:opacity .5s}
 #legend.hide{opacity:0;pointer-events:none}
 #legend span{display:inline-flex;align-items:center;font-size:11px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:3px 9px;background:var(--glass)}
@@ -71,12 +73,9 @@ canvas{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events
 #legend b{color:var(--ink);margin-left:5px;font-weight:600}
 @media(max-width:560px){.ticker-wrap{margin-top:8px;padding:0 12px}.ticker{height:30px;padding:0 9px;gap:7px}.ticker-tag{font-size:9px;padding:2px 7px}.tk-item{font-size:11px;gap:6px}.tk-meta{font-size:10px}#bar{padding:10px 12px 0}#ctl{right:12px;top:10px}#hint{font-size:11px;padding:4px 9px}.brand-logo{height:16px;margin-bottom:5px}.rubrik{font-size:10px;padding:3px 9px}.eyebrow{left:calc(100% + 6px);top:-4px;font-size:9px}.kicker{font-size:9.5px;margin:5px 0 2px}#bar h1{font-size:clamp(16px,4.8vw,20px)}#stage .ph{width:74px;height:92px;padding:2px;border-radius:15px}#stage .ph .fb{inset:2px;border-radius:13px;font-size:22px}#stage .ph img{border-radius:13px}.cand{padding:10px;border-radius:18px}.who{gap:8px}.cnt .n{font-size:24px}.cnt .pc{font-size:11px}#dots{display:none}#total b{font-size:26px}#total small{font-size:9px}}
 
-/* ====== BAGIAN BAWAH: GRAFIK HARTA KEKAYAAN + PROFIL/PENDIDIKAN/KARIER ====== */
 #compare-section{display:none;background:#000;color:var(--ink);border-top:1px solid var(--line);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
 #compare-section.open{display:block}
 .wrap{max-width:860px;margin:0 auto;padding:44px 14px 76px}
-
-/* Grafik Perkembangan Harta Kekayaan (pengganti header Sugiono vs Amran) */
 .w-card{width:100%;margin:0 auto 10px;padding:24px;border:1px solid var(--line);border-radius:22px;background:var(--glass);backdrop-filter:blur(10px)}
 .w-card h2{text-align:center;margin:0 0 6px;font-size:clamp(18px,2.8vw,24px);font-weight:700;letter-spacing:-.02em;background:linear-gradient(90deg,#fff,#9a9aa8);-webkit-background-clip:text;background-clip:text;color:transparent}
 .w-sub{text-align:center;margin:0 0 16px;color:var(--mute);font-size:13px}
@@ -99,8 +98,6 @@ canvas{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events
 .pop.down.show{opacity:1;transform:translate(-50%,16px)}
 .pop .job{color:var(--mute);font-size:11px}
 .pop .val{font-size:13px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
-
-/* Profil Singkat, Riwayat Pendidikan, Perjalanan Karier */
 .col-sug{--c:var(--b);--t:var(--bt)}.col-amr{--c:var(--a);--t:var(--at)}
 #cmp{position:relative}
 #cmp::before{content:"";position:absolute;left:50%;top:24px;bottom:0;width:2px;transform:translateX(-50%);border-radius:2px;background:linear-gradient(var(--a),var(--b));opacity:.4}
@@ -134,7 +131,6 @@ canvas{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events
 .now .fill::before{content:"";position:absolute;right:-3px;top:-2px;width:10px;height:10px;border-radius:50%;background:var(--c);animation:p 1.8s infinite}
 @keyframes p{0%{box-shadow:0 0 0 0 var(--c)}100%{box-shadow:0 0 0 8px transparent}}
 .note{color:var(--mute);font-size:.76rem;margin-top:36px;text-align:center}
-
 .sp-sec{margin-top:48px;padding-top:38px;border-top:1px solid var(--line)}
 .sp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .sp-card{display:flex;flex-direction:column;text-align:center}
@@ -173,7 +169,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events
       <span class="eyebrow">live</span>
     </div>
     <div class="kicker">DATA VISUAL INTERAKTIF</div>
-    <h1>Rekapitulasi Hasil Pemilihan Wakil Presiden</h1>
+    <h1>Amran Sulaiman Wakil Presiden Terpilih Pengganti Gibran</h1>
     <div id="ctl"><div id="dots"><i></i><i></i><i></i></div><span id="hint" role="button" tabindex="0">Otomatis (0/3) · Gulir untuk jeda</span></div>
   </div>
 
@@ -205,6 +201,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events
 
   <canvas id="cv"></canvas>
   <div id="total"><b id="totN">0</b><small>pemilik suara</small></div>
+  <div id="result">Amran terpilih secara musyawarah mufakat (tanpa voting) dalam Sidang Paripurna Majelis Permusyawaratan Rakyat di Gedung DPR/MPR Jumat 11 Desember 2026. Sebanyak 715 dari 727 anggota MPR hadir dalam pemilihan wapres tersebut.</div>
   <div id="legend"></div>
 </section>
 
@@ -230,21 +227,18 @@ canvas{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events
 </section>
 
 <script>
-// ====== KONFIGURASI ======
-// Jumlah suara untuk Amran; sisanya untuk Sugiono. Default: separuh (366 dari 732).
 const AMRAN_VOTES = 366;
-const PARTIES = [ // [nama, kursi, warna]
+const PARTIES = [
   ["PDIP",110,"#FF2D55"],["Golkar",102,"#FFD60A"],["Gerindra",86,"#C0392B"],
   ["NasDem",69,"#3B5BDB"],["PKB",68,"#30D158"],["PKS",53,"#FF9F0A"],
   ["PAN",48,"#4C9AFF"],["Demokrat",44,"#22D3EE"],["DPD",152,"#A78BFA"]
 ];
-// ==========================
 const $=id=>document.getElementById(id);
 const cv=$("cv"),ctx=cv.getContext("2d"),stage=$("stage"),cmpSec=$("compare-section");
 const hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
-const INK=[240,240,245]; // warna netral titik
+const INK=[240,240,245];
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-let W,H,step=0,lockUntil=0,pauseScrolls=0,nodes=[],groups=[],tally=null,la=1,curN=null,autoPlay=true,autoTimer=null;
+let W,H,step=0,lockUntil=0,pauseScrolls=0,nodes=[],groups=[],tally=null,la=1,curN=null,autoPlay=true,autoTimer=null,boardB=null,announced=false,annTimer=null;
 
 $("legend").innerHTML=PARTIES.map(p=>`<span><i style="background:${p[2]}"></i>${p[0]}<b>${p[1]}</b></span>`).join("");
 
@@ -267,7 +261,7 @@ function layout(){
   const top=$("cands").getBoundingClientRect().bottom-stRect.top+14;
   const bot=H-$("legend").offsetHeight-6, L=12, R=W-12;
   const cx=(L+R)/2, cy=(top+bot)/2;
-  { // goresan tally: satu persegi panjang, urut kursi terbanyak, DPD paling bawah
+  {
     const lab=W<560?52:72, gp=5.4, lp=4.2, bg=1.1;
     const gcount=groups.map(g=>Math.ceil(g.n/5));
     const aw=R-L-lab, ah=bot-top-8;
@@ -294,35 +288,41 @@ function layout(){
       y+=Math.ceil(gcount[gi]/gpl)*lp*u+bg*u;
     });
   }
-  { // lingkaran (langkah 1) + angka total di sisi kanannya
+  {
     const labW=W<560?84:170;
     const Rr=Math.max(20,Math.min((R-L-labW)/2,(bot-top)/2)-6), ccx=(L+R-labW)/2;
     const cc=Rr/Math.sqrt(TOTAL), dr=Math.max(1,cc*.75);
     nodes.forEach(n=>{const q=n.pi+.5;n.cxp=ccx+cc*Math.sqrt(q)*Math.cos(q*2.39996);n.cyp=cy+cc*Math.sqrt(q)*Math.sin(q*2.39996);n.dr=dr;});
     const t=$("total");t.style.left=(ccx+Rr+16)+"px";t.style.top=cy+"px";
   }
-  ["A","B"].forEach(s=>{
-    const r=$("b"+s).getBoundingClientRect(),list=nodes.filter(n=>n.side===s),N=list.length||1;
-    const w=r.width-14,h=r.height-14,sp=Math.sqrt(w*h/N);
+  const fill=(r,list,kx,ky,kr)=>{
+    const N=list.length||1,w=r.width-14,h=r.height-14,sp=Math.sqrt(w*h/N);
     let cols=Math.max(1,Math.floor(w/sp)),rows=Math.ceil(N/cols);
     while(cols*rows<N){cols++;rows=Math.ceil(N/cols);}
     const sx=w/cols,sy=h/rows,rad=Math.max(1,Math.min(sx,sy)*.4);
-    list.forEach((n,k)=>{n.sx=(r.left-stRect.left)+7+(k%cols+.5)*sx;n.sy=(r.top-stRect.top)+7+(Math.floor(k/cols)+.5)*sy;n.sr=rad;});
-  });
+    list.forEach((n,k)=>{n[kx]=(r.left-stRect.left)+7+(k%cols+.5)*sx;n[ky]=(r.top-stRect.top)+7+(Math.floor(k/cols)+.5)*sy;n[kr]=rad;});
+  };
+  const rB=$("bB").getBoundingClientRect();
+  fill($("bA").getBoundingClientRect(),nodes,"sx","sy","sr");
+  fill(rB,nodes.filter(n=>n.side==="B"),"wx","wy","wr");
+  boardB={x:rB.left-stRect.left,y:rB.top-stRect.top,w:rB.width,h:rB.height};
+  $("result").style.top=cy+"px";
 }
 
 function target(n){
-  const board=(step>=2&&n.side==="A")||(step>=3&&n.side==="B");
+  const board=(step>=2&&n.side==="A")||step>=3;
   n.onBoard=board;
+  n.via=step>=3&&n.side==="B";
   const o=step>=1;
   n.tx=board?n.sx:o?n.cxp:n.bx;n.ty=board?n.sy:o?n.cyp:n.by;n.tr=board?n.sr:o?n.dr:4;
   n.tdt=o?1:0;n.tsh=board?1:0;n.tcol=o?INK:groups[n.g].col;
+  n.dur=n.via?2600:850;
 }
 function apply(animate,now){
   nodes.forEach(n=>{
     if(animate){n.fdt=n.dt;n.fsh=n.sh;n.fx=n.x;n.fy=n.y;n.fr=n.r;n.fcol=n.col.slice();}
     target(n);
-    if(animate){n.t0=now+Math.random()*500;}
+    if(animate){n.t0=now+Math.random()*(n.via?1500:500);}
     else{n.x=n.tx;n.y=n.ty;n.r=n.tr;n.col=n.tcol.slice();n.sh=n.tsh;n.dt=n.tdt;n.t0=-1e9;
       n.fdt=n.dt;n.fsh=n.sh;n.fx=n.x;n.fy=n.y;n.fr=n.r;n.fcol=n.col.slice();}
   });
@@ -344,12 +344,14 @@ function startAutoStep(){
     if(!autoPlay||cmpSec.classList.contains("open")||window.scrollY>10){
       stopAutoStep();return;
     }
-    setStep((step+1)%4);
+    if(step===3)return;
+    setStep(step+1);
   },3000);
 }
 function setStep(s,now){
   s=Math.max(0,Math.min(3,s));if(s===step)return;
   step=s;pauseScrolls=0;
+  if(step!==3){announced=false;clearTimeout(annTimer);$("result").classList.remove("show");}
   if(step<3&&cmpSec.classList.contains("open")){
     cmpSec.classList.remove("open");
     stopWealthAnim();
@@ -408,13 +410,11 @@ addEventListener("keydown",e=>{
 $("hint").addEventListener("click",()=>{stopAutoStep();go(step<3?1:-3);});
 addEventListener("resize",()=>{layout();apply(false);});
 
-// goresan tally (satu node = satu goresan; goresan ke-5 miring)
 function stroke(){
   const n=curN,s=Math.max(2,n.r*2.4);
   ctx.save();ctx.rotate(n.ang);ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=n.lw/s;ctx.lineCap="round";
   ctx.beginPath();ctx.moveTo(0,-n.len/2/s);ctx.lineTo(0,n.len/2/s);ctx.stroke();ctx.restore();
 }
-// ikon orang (kotak satuan, pusat di 0,0)
 function person(){
   ctx.beginPath();ctx.arc(0,-.3,.18,0,6.2832);ctx.fill();
   ctx.beginPath();ctx.moveTo(-.3,.5);ctx.lineTo(-.3,.15);
@@ -426,13 +426,20 @@ const pct=v=>(v/TOTAL*100).toFixed(1).replace(".",",")+"%";
 let lastA=-1,lastB=-1;
 function frame(now){
   ctx.clearRect(0,0,W,H);
-  let cA=0,cB=0;
+  let cA=0,cB=0,reached=false;
   nodes.forEach(n=>{
     const p=Math.max(0,Math.min(1,(now-n.t0)/n.dur)),e=ease(p);
-    n.x=n.fx+(n.tx-n.fx)*e;n.y=n.fy+(n.ty-n.fy)*e;n.r=n.fr+(n.tr-n.fr)*e;
+    if(n.via){
+      const h=p<.5,k=ease(h?p*2:p*2-1);
+      const ax=h?n.fx:n.wx,ay=h?n.fy:n.wy,bx=h?n.wx:n.tx,by=h?n.wy:n.ty;
+      n.x=ax+(bx-ax)*k;n.y=ay+(by-ay)*k;
+    }else{n.x=n.fx+(n.tx-n.fx)*e;n.y=n.fy+(n.ty-n.fy)*e;}
+    n.r=n.fr+(n.tr-n.fr)*e;
     n.sh=n.fsh+(n.tsh-n.fsh)*e;n.dt=n.fdt+(n.tdt-n.fdt)*e;
     n.col=[0,1,2].map(k=>n.fcol[k]+(n.tcol[k]-n.fcol[k])*e);
-    if(n.onBoard&&p>=1){n.side==="A"?cA++:cB++;}
+    if(n.via&&p>=.5)reached=true;
+    if(n.onBoard&&p>=1)cA++;
+    else if(n.via&&p>0&&p<1&&boardB&&n.x>=boardB.x&&n.x<=boardB.x+boardB.w&&n.y>=boardB.y&&n.y<=boardB.y+boardB.h)cB++;
   });
   la+=((step<1?1:0)-la)*.08;
   if(tally&&la>.01){
@@ -452,14 +459,21 @@ function frame(now){
   });
   if(cA!==lastA){lastA=cA;$("nA").textContent=cA;$("pA").textContent=pct(cA);}
   if(cB!==lastB){lastB=cB;$("nB").textContent=cB;$("pB").textContent=pct(cB);}
-  const done=step===3&&cA+cB===TOTAL;
-  $("cA").classList.toggle("won",done&&cA>cB);
-  $("cB").classList.toggle("won",done&&cB>cA);
+  const done=step===3&&cA===TOTAL;
+  $("cA").classList.toggle("won",done);
+  $("cB").classList.remove("won");
+  if(step===3&&reached&&!announced){
+    announced=true;
+    $("result").classList.add("show");
+    annTimer=setTimeout(()=>{
+      $("result").classList.remove("show");
+      if(autoPlay)annTimer=setTimeout(()=>{if(autoPlay&&step===3)setStep(0);},1200);
+    },5000);
+  }
   requestAnimationFrame(frame);
 }
 layout();apply(false);updateHint();startAutoStep();requestAnimationFrame(frame);
 
-// ====== BAGIAN BAWAH 1: PERKEMBANGAN TOTAL HARTA KEKAYAAN ======
 const DATA = [
   { name:"Sugiono", color:"#c81e2e", pts:[
     [2019, 8509000000,      "Anggota DPR RI"],
@@ -536,13 +550,11 @@ function wRender(){
   const popsEl = $("pops");
   popsEl.innerHTML = pops;
   popsEl.style.height = wH + "px";
-
   popsEl.querySelectorAll(".pop").forEach(el=>{
     const half = el.offsetWidth/2;
     const cx = +el.dataset.cx;
     el.style.left = Math.min(Math.max(cx, half+2), wW-half-2) + "px";
   });
-
   wItems = [...document.querySelectorAll("#chart .dot, #pops .pop")];
   document.querySelectorAll(".dot").forEach(el=>{
     el.addEventListener("click",()=>stopAll());
@@ -594,16 +606,13 @@ addEventListener("resize", ()=>{
 $("w-legend").innerHTML =
   DATA.map(s=>`<span><i style="background:${s.color}"></i>${s.name}</span>`).join("");
 
-// ====== BAGIAN BAWAH 2: PROFIL SINGKAT, PENDIDIKAN, KARIER ======
 var D=[
 {k:"col-amr",n:"Andi Amran Sulaiman",i:"A",role:"Kepala Badan Pangan Nasional",
- img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Amran_Sulaiman_%282025%29_%28cropped%29.png/250px-Amran_Sulaiman_%282025%29_%28cropped%29.png",
  tmp:"Bone, Sulawesi Selatan",tl:[1968,4,27],tx:"27 April 1968",
  pr:["Akademisi, pengusaha, dan ahli pertanian yang menjabat sebagai Menteri Pertanian Republik Indonesia."],
  ed:[["SD Inpres 10/73 Mappesangka, Bone","SD"],["SMP Negeri 1 Ponre, Bone","SMP"],["SMA Negeri 5 Bone","SMA"],["S1 Pertanian, Universitas Hasanuddin","S1"],["S2 Pertanian, Universitas Hasanuddin","S2"],["S3 Ilmu Pertanian, Universitas Hasanuddin","S3"]],
  ca:[["Field Operations, PT Perkebunan Nusantara XIV","1994-1995"],["Koordinator Umum Proyek Gula Tinanggea","1997-1998"],["Pendiri Tiran Group","1998-sekarang"],["Dosen Luar Biasa, Fakultas Pertanian Universitas Hasanuddin","2013-2024"],["Menteri Pertanian RI","2014-2019"],["Menteri Pertanian RI","2023-2024"],["Menteri Pertanian RI","2024-2029"],["Kepala Badan Pangan Nasional","2025-sekarang"]]},
 {k:"col-sug",n:"Sugiono",i:"S",role:"Menko Pembangunan Manusia dan Kebudayaan",
- img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Menteri_Luar_Negeri_Sugiono.jpg/250px-Menteri_Luar_Negeri_Sugiono.jpg",
  tmp:"Takengon, Aceh",tl:[1979,2,11],tx:"11 Februari 1979",
  pr:["Politikus Partai Gerindra yang memiliki latar belakang militer dan pernah menjabat sebagai Menteri Luar Negeri. Kini menjabat Menteri Koordinator Bidang Pembangunan Manusia dan Kebudayaan."],
  ed:[["SDN 1 Takengon","SD"],["SMPN 3 Banda Aceh","SMP"],["SMA Taruna Nusantara, Magelang","SMA"],["S1 Ilmu Komputer, Norwich University, AS","S1"]],
@@ -624,58 +633,15 @@ function up(el){var to=+el.dataset.to,s=performance.now(),tx=el.firstChild;(func
 var els=document.querySelectorAll(".rv");
 if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");e.target.querySelectorAll("[data-to]").forEach(up);io.unobserve(e.target)}})},{threshold:.12});els.forEach(function(e){io.observe(e)})}else els.forEach(function(e){e.classList.add("in")});
 
-// ====== RUNNING TEXT BERITA DETIKCOM (MAKS 7 BERITA TERBARU) ======
 const NEWS_TAG_URL = "https://www.detik.com/tag/pemilihan-cawapres/";
 const FALLBACK_NEWS = [
-  {
-    title: "Makna Nomor Urut 1 bagi Cawapres Amran: Dahulukan Rakyat",
-    time: "Jumat, 04 Des 2026 12:36 WIB",
-    ts: Date.parse("2026-12-04T12:36:00+07:00"),
-    source: "detikNews",
-    url: NEWS_TAG_URL
-  },
-  {
-    title: "Said Abdullah Pastikan Suara PDIP Bulat Pilih Wapres: Mau Nomor 2 Ya Bulat",
-    time: "Kamis, 03 Des 2026 15:08 WIB",
-    ts: Date.parse("2026-12-03T15:08:00+07:00"),
-    source: "detikNews",
-    url: NEWS_TAG_URL
-  },
-  {
-    title: "Amran atau Sugiono Makin Dekat ke Kursi RI-2",
-    time: "Kamis, 03 Des 2026 07:42 WIB",
-    ts: Date.parse("2026-12-03T07:42:00+07:00"),
-    source: "detikNews",
-    url: NEWS_TAG_URL
-  },
-  {
-    title: "Video Sugiono Ikuti Mekanisme Pemilihan Cawapres yang Ditetapkan MPR",
-    time: "Rabu, 02 Des 2026 19:15 WIB",
-    ts: Date.parse("2026-12-02T19:15:00+07:00"),
-    source: "detikNews",
-    url: NEWS_TAG_URL
-  },
-  {
-    title: "Jadi Cawapres Nomor Urut 1, Amran Ucap Terima Kasih ke MPR",
-    time: "Rabu, 02 Des 2026 17:45 WIB",
-    ts: Date.parse("2026-12-02T17:45:00+07:00"),
-    source: "detikNews",
-    url: NEWS_TAG_URL
-  },
-  {
-    title: "Sugiono Ikuti MPR soal Mekanisme Pemilihan Cawapres",
-    time: "Rabu, 02 Des 2026 17:35 WIB",
-    ts: Date.parse("2026-12-02T17:35:00+07:00"),
-    source: "detikNews",
-    url: NEWS_TAG_URL
-  },
-  {
-    title: "Panitia Ad Hoc Sepakati Amran dan Sugiono Tak Paparkan Visi Misi",
-    time: "Rabu, 02 Des 2026 15:47 WIB",
-    ts: Date.parse("2026-12-02T15:47:00+07:00"),
-    source: "detikNews",
-    url: NEWS_TAG_URL
-  }
+  {title:"Makna Nomor Urut 1 bagi Cawapres Amran: Dahulukan Rakyat",time:"Jumat, 04 Des 2026 12:36 WIB",ts:Date.parse("2026-12-04T12:36:00+07:00"),source:"detikNews",url:NEWS_TAG_URL},
+  {title:"Said Abdullah Pastikan Suara PDIP Bulat Pilih Wapres: Mau Nomor 2 Ya Bulat",time:"Kamis, 03 Des 2026 15:08 WIB",ts:Date.parse("2026-12-03T15:08:00+07:00"),source:"detikNews",url:NEWS_TAG_URL},
+  {title:"Amran atau Sugiono Makin Dekat ke Kursi RI-2",time:"Kamis, 03 Des 2026 07:42 WIB",ts:Date.parse("2026-12-03T07:42:00+07:00"),source:"detikNews",url:NEWS_TAG_URL},
+  {title:"Video Sugiono Ikuti Mekanisme Pemilihan Cawapres yang Ditetapkan MPR",time:"Rabu, 02 Des 2026 19:15 WIB",ts:Date.parse("2026-12-02T19:15:00+07:00"),source:"detikNews",url:NEWS_TAG_URL},
+  {title:"Jadi Cawapres Nomor Urut 1, Amran Ucap Terima Kasih ke MPR",time:"Rabu, 02 Des 2026 17:45 WIB",ts:Date.parse("2026-12-02T17:45:00+07:00"),source:"detikNews",url:NEWS_TAG_URL},
+  {title:"Sugiono Ikuti MPR soal Mekanisme Pemilihan Cawapres",time:"Rabu, 02 Des 2026 17:35 WIB",ts:Date.parse("2026-12-02T17:35:00+07:00"),source:"detikNews",url:NEWS_TAG_URL},
+  {title:"Panitia Ad Hoc Sepakati Amran dan Sugiono Tak Paparkan Visi Misi",time:"Rabu, 02 Des 2026 15:47 WIB",ts:Date.parse("2026-12-02T15:47:00+07:00"),source:"detikNews",url:NEWS_TAG_URL}
 ];
 
 function parseIndoTime(str){
@@ -684,11 +650,9 @@ function parseIndoTime(str){
   const mon = {jan:0,feb:1,mar:2,apr:3,mei:4,jun:5,jul:6,agu:7,sep:8,okt:9,nov:10,des:11}[m[2].toLowerCase()];
   return new Date(+m[3], mon, +m[1], +m[4], +m[5]).getTime();
 }
-
 function escHtml(s){
   return s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
-
 function renderTicker(items){
   const top7 = items.slice().sort((a,b)=>b.ts-a.ts).slice(0,7);
   const seg = top7.map(n =>
@@ -701,7 +665,6 @@ function renderTicker(items){
   const el = $("tickerMove");
   if(el) el.innerHTML = seg + seg;
 }
-
 function extractDetikNews(docHtml){
   const doc = new DOMParser().parseFromString(docHtml, "text/html");
   const list = [];
@@ -718,7 +681,6 @@ function extractDetikNews(docHtml){
   });
   return list;
 }
-
 async function refreshDetikNews(){
   const endpoints = [
     NEWS_TAG_URL,
@@ -737,37 +699,16 @@ async function refreshDetikNews(){
     }catch(_){}
   }
 }
-
 renderTicker(FALLBACK_NEWS);
 refreshDetikNews();
 setInterval(refreshDetikNews, 60000);
 
-// ====== DISPLAY BERITA SPOTLIGHT DETIKX (3 KOLOM) ======
 const SPOTLIGHT_URL = "https://news.detik.com/x/spotlight";
 const FALLBACK_SPOTLIGHT = [
-  {
-    title: "Satu Hati di Meja Makan Sugiono",
-    date: "Rabu, 09 Des 2026",
-    desc: "Pertemuan santai tujuh sekjen di rumah Sugiono menyiratkan dukungan koalisi kepada calon wapres pilihan Prabowo.",
-    img: "https://awsimages.detik.net.id/community/media/visual/2026/12/09/ilustrasi-sugiono-1796816400120_43.jpeg?w=350&q=90",
-    url: SPOTLIGHT_URL
-  },
-  {
-    title: "Mundur Saat Danantara Seumur Jagung",
-    date: "Senin, 07 Des 2026",
-    desc: "Mundurnya Pandu dari Danantara dituding terkait dugaan keterlibatannya dalam kasus manipulasi saham DSSA. Prabowo disebut telah menerima laporan tersebut.",
-    img: "https://awsimages.detik.net.id/community/media/visual/2026/10/29/pandu-sjahrir-buka-suara-soal-kepemilikan-saham-di-supra-sekuritas-1793268700351_169.jpeg?w=600&q=90",
-    url: "https://news.detik.com/x/detail/spotlight/20261207/Mundur-Saat-Danantara-Seumur-Jagung/"
-  },
-  {
-    title: "Menyusuri Kasus Makar Geng Listyo",
-    date: "Jumat, 04 Des 2026",
-    desc: "Sejumlah anak buah Listyo Sigit Prabowo diduga membangun jaringan posko untuk menghimpun informasi di berbagai daerah. Listyo kekeh membantah turut terlibat.",
-    img: "https://awsimages.detik.net.id/community/media/visual/2026/10/19/ksp-jenderal-listyo-sigit-prabowo-eva-safitridetikcom-1792400674204_169.jpeg?w=600&q=90",
-    url: "https://news.detik.com/x/detail/spotlight/20261204/Menyusuri-Kasus-Makar-Geng-Listyo/"
-  }
+  {title:"Satu Hati di Meja Makan Sugiono",date:"Rabu, 09 Des 2026",desc:"Pertemuan santai tujuh sekjen di rumah Sugiono menyiratkan dukungan koalisi kepada calon wapres pilihan Prabowo.",img:"https://awsimages.detik.net.id/community/media/visual/2026/12/09/ilustrasi-sugiono-1796816400120_43.jpeg?w=350&q=90",url:SPOTLIGHT_URL},
+  {title:"Mundur Saat Danantara Seumur Jagung",date:"Senin, 07 Des 2026",desc:"Mundurnya Pandu dari Danantara dituding terkait dugaan keterlibatannya dalam kasus manipulasi saham DSSA. Prabowo disebut telah menerima laporan tersebut.",img:"https://awsimages.detik.net.id/community/media/visual/2026/10/29/pandu-sjahrir-buka-suara-soal-kepemilikan-saham-di-supra-sekuritas-1793268700351_169.jpeg?w=600&q=90",url:"https://news.detik.com/x/detail/spotlight/20261207/Mundur-Saat-Danantara-Seumur-Jagung/"},
+  {title:"Menyusuri Kasus Makar Geng Listyo",date:"Jumat, 04 Des 2026",desc:"Sejumlah anak buah Listyo Sigit Prabowo diduga membangun jaringan posko untuk menghimpun informasi di berbagai daerah. Listyo kekeh membantah turut terlibat.",img:"https://awsimages.detik.net.id/community/media/visual/2026/10/19/ksp-jenderal-listyo-sigit-prabowo-eva-safitridetikcom-1792400674204_169.jpeg?w=600&q=90",url:"https://news.detik.com/x/detail/spotlight/20261204/Menyusuri-Kasus-Makar-Geng-Listyo/"}
 ];
-
 function renderSpotlight(items){
   const grid = $("spGrid");
   if(!grid) return;
@@ -783,7 +724,6 @@ function renderSpotlight(items){
     `</article>`
   ).join("");
 }
-
 renderSpotlight(FALLBACK_SPOTLIGHT);
 </script>
 </body>
