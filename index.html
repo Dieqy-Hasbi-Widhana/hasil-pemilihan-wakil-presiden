@@ -448,7 +448,7 @@ function frame(now){
     annTimer=setTimeout(()=>{
       $("result").classList.remove("show");
       if(autoPlay)annTimer=setTimeout(()=>{if(autoPlay&&step===2)setStep(0);},1200);
-    },5000);
+    },20000);
   }
   requestAnimationFrame(frame);
 }
